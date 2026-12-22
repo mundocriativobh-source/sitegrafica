@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mundo Criativo BH - Gráfica Rápida, Impressão Digital, Personalizados, Apostilas, Encadernação e Foto Produtos em Belo Horizonte.">
+    <title>Mundo Criativo BH | Gráfica Rápida & Personalizados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* =========================================================
+           PALETA OFICIAL: BEGE (PRINCIPAL) + PRETO (SECUNDÁRIA) + ABÓBORA (IMPACTO)
+           ========================================================= */
+        :root {
+            --bg-beige: #F4EDE2;
+            --bg-beige-light: #FAF7F2;
+            --bg-beige-card: #FFFFFF;
+            --border-beige: #E2D6C3;
+            --beige-hover: #EDE2D2;
+
+            --black: #141414;
+            --black-soft: #222222;
+            --text-dark: #1A1A1A;
+            --text-muted: #5C554C;
+
+            --pumpkin: #FF6B00;
+            --pumpkin-dark: #E05600;
+            --pumpkin-light: #FFF0E5;
+
+            --whatsapp: #25D366;
+            --danger: #D93025;
+            --radius: 14px;
+            --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
+            --shadow-hover: 0 12px 28px rgba(255, 107, 0, 0.16);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-beige);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Poppins', 'Inter', sans-serif; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-beige); }
+        ::-webkit-scrollbar-thumb { background: var(--black-soft); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--pumpkin); }
+
+        /* HEADER */
+        .top-strip {
+            background: var(--pumpkin);
+            color: #fff;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .header {
+            background: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--pumpkin);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-badge {
+            background: var(--bg-beige-light);
+            padding: 6px 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--pumpkin);
+        }
+
+        .logo-badge img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text strong { color: #fff; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+        .logo-text span { color: var(--pumpkin); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .header-search { flex: 1; max-width: 480px; position: relative; }
+        .header-search input {
+            width: 100%;
+            background: var(--black-soft);
+            border: 1.5px solid #333;
+            color: #fff;
+            padding: 11px 42px 11px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .header-search input::placeholder { color: #999; }
+        .header-search input:focus { outline: none; border-color: var(--pumpkin); background: #2A2A2A; }
+        .header-search i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--pumpkin); pointer-events: none; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+
+        .btn-header-whats {
+            background: transparent;
+            border: 1.5px solid #383838;
+            color: #fff;
+            padding: 9px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .btn-header-whats i { color: var(--whatsapp); font-size: 16px; }
+        .btn-header-whats:hover { border-color: var(--whatsapp); background: rgba(37, 211, 102, 0.1); }
+
+        .btn-cart-header {
+            background: var(--pumpkin);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .btn-cart-header:hover { background: var(--pumpkin-dark); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35); }
+        .cart-count-pill { background: var(--black); color: #fff; border-radius: 50px; padding: 2px 8px; font-size: 12px; font-weight: 800; }
+
+        /* HERO */
+        .hero-section { max-width: 1280px; margin: 20px auto 0; padding: 0 20px; }
+
+        .hero-card {
+            background: linear-gradient(135deg, var(--black) 0%, #26211C 100%);
+            border-radius: 20px;
+            padding: 34px 38px;
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 30px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 35px rgba(20, 20, 20, 0.15);
+            border: 1px solid #2F2A24;
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 107, 0, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 107, 0, 0.18);
+            color: var(--pumpkin);
+            border: 1px solid rgba(255, 107, 0, 0.4);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .hero-card h1 { font-size: 31px; line-height: 1.2; margin-bottom: 12px; font-weight: 800; }
+        .hero-card h1 span { color: var(--pumpkin); }
+        .hero-card p { color: #D5CCC0; font-size: 15px; max-width: 560px; margin-bottom: 22px; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .btn-primary {
+            background: var(--pumpkin);
+            color: #fff;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .btn-primary:hover { background: var(--pumpkin-dark); transform: translateY(-2px); }
+
+        .btn-outline-beige {
+            background: transparent;
+            color: var(--bg-beige-light);
+            border: 1.5px solid #554D43;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .btn-outline-beige:hover { border-color: var(--pumpkin); color: var(--pumpkin); }
+
+        .hero-steps {
+            background: rgba(244, 237, 226, 0.06);
+            border: 1px solid rgba(244, 237, 226, 0.14);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .hero-step-item { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #EFE8DD; }
+        .hero-step-num {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: var(--pumpkin); color: #fff; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        /* CONTEÚDO */
+        .main-container { max-width: 1280px; margin: 28px auto; padding: 0 20px; }
+        .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+        .section-header h2 { font-size: 24px; color: var(--black); font-weight: 800; }
+        .section-header h2 span { color: var(--pumpkin); }
+        .section-subtitle { font-size: 13px; color: var(--text-muted); }
+
+        /* CATEGORIAS */
+        .category-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .cat-feature-card {
+            background: var(--bg-beige-light);
+            border: 1.5px solid var(--border-beige);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .cat-feature-card:hover, .cat-feature-card.active {
+            border-color: var(--pumpkin);
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .cat-feature-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: var(--black); color: var(--pumpkin);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .cat-feature-card h4 { font-size: 14.5px; font-weight: 700; color: var(--black); }
+        .cat-feature-card span { font-size: 12px; color: var(--text-muted); display: block; }
+
+        .categories-pills {
+            display: flex; gap: 10px; overflow-x: auto;
+            padding-bottom: 8px; margin-bottom: 22px; scrollbar-width: none;
+        }
+        .categories-pills::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            background: var(--bg-beige-light); border: 1.5px solid var(--border-beige);
+            color: var(--black); padding: 10px 18px; border-radius: 50px;
+            font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+            display: flex; align-items: center; gap: 8px; transition: var(--transition);
+        }
+        .cat-pill i { color: var(--pumpkin); }
+        .cat-pill:hover { border-color: var(--black); background: var(--beige-hover); }
+        .cat-pill.active { background: var(--black); color: #fff; border-color: var(--black); box-shadow: 0 6px 14px rgba(20, 20, 20, 0.18); }
+
+        /* PRODUTOS */
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .product-card {
+            background: var(--bg-beige-card);
+            border: 1.5px solid var(--border-beige);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--pumpkin); box-shadow: var(--shadow-hover); }
+
+        .product-thumb {
+            height: 175px;
+            background: var(--bg-beige-light);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            border-bottom: 1px solid var(--border-beige);
+        }
+        .product-thumb .icon-fallback { font-size: 52px; color: var(--black-soft); opacity: 0.85; }
+        .product-badge-cat {
+            position: absolute; top: 10px; left: 10px;
+            background: var(--black); color: var(--bg-beige-light);
+            font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 50px;
+            text-transform: uppercase;
+        }
+        .product-badge-highlight {
+            position: absolute; top: 10px; right: 10px;
+            background: var(--pumpkin); color: #fff;
+            font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 50px;
+        }
+
+        .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+        .product-body h3 { font-size: 15.5px; font-weight: 700; color: var(--black); margin-bottom: 5px; }
+        .product-body p {
+            font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; flex: 1;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .product-price-box {
+            background: var(--bg-beige-light); border: 1px solid var(--border-beige);
+            border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .product-price-box small { display: block; font-size: 11px; color: var(--text-muted); }
+        .product-price-box strong { font-size: 17px; font-weight: 800; color: var(--pumpkin-dark); }
+
+        .btn-configurar {
+            width: 100%; background: var(--black); color: #fff; border: none;
+            padding: 11px; border-radius: 10px; font-weight: 700; font-size: 13px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 8px; transition: var(--transition);
+        }
+        .product-card:hover .btn-configurar { background: var(--pumpkin); }
+
+        /* MODAIS INDEPENDENTES */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0;
+            background: rgba(20, 20, 20, 0.78); backdrop-filter: blur(4px);
+            z-index: 2000; overflow-y: auto; padding: 20px 14px;
+        }
+        .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+
+        .modal-dialog {
+            background: var(--bg-beige-light);
+            width: 100%; max-width: 900px;
+            border-radius: 18px; overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--border-beige);
+            margin: auto;
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-top-bar {
+            background: var(--black); color: #fff; padding: 16px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 3px solid var(--pumpkin);
+        }
+        .modal-top-bar h3 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .modal-top-bar h3 i { color: var(--pumpkin); }
+        .modal-close-btn {
+            background: #2C2C2C; color: #fff; border: none;
+            width: 34px; height: 34px; border-radius: 50%; font-size: 18px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .modal-close-btn:hover { background: var(--pumpkin); transform: rotate(90deg); }
+        .modal-body-content { padding: 24px; }
+
+        .pm-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; }
+        .pm-preview-box {
+            background: #fff; border: 1.5px solid var(--border-beige);
+            border-radius: 14px; padding: 16px;
+            display: flex; flex-direction: column; gap: 12px; height: fit-content;
+        }
+        .pm-img-stage {
+            height: 210px; background: var(--bg-beige); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pm-img-stage i { font-size: 68px; color: var(--black-soft); }
+        .pm-info-notes {
+            background: var(--bg-beige); border-left: 4px solid var(--pumpkin);
+            padding: 10px 12px; border-radius: 8px; font-size: 12.5px; color: var(--text-dark);
+        }
+
+        .pm-controls { display: flex; flex-direction: column; gap: 15px; }
+        .pm-field-label {
+            font-size: 13px; font-weight: 700; color: var(--black);
+            margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
+        }
+        .pm-field-label i { color: var(--pumpkin); }
+
+        .pm-table {
+            width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border-beige);
+        }
+        .pm-table th { background: var(--black); color: #fff; font-size: 12px; text-align: left; padding: 9px 12px; }
+        .pm-table td { padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--border-beige); }
+        .pm-table tr.selectable-row { cursor: pointer; transition: var(--transition); }
+        .pm-table tr.selectable-row:hover { background: var(--pumpkin-light); }
+        .pm-table tr.selectable-row.selected {
+            background: var(--pumpkin-light);
+            outline: 2px solid var(--pumpkin); outline-offset: -2px; font-weight: 700;
+        }
+        .pm-table tr.selectable-row.selected .price-cell { color: var(--pumpkin-dark); }
+
+        .pm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pm-chip {
+            background: #fff; border: 1.5px solid var(--border-beige); color: var(--black);
+            padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+            cursor: pointer; transition: var(--transition);
+        }
+        .pm-chip:hover { border-color: var(--black); }
+        .pm-chip.active { background: var(--black); color: #fff; border-color: var(--black); }
+        .pm-chip.active small { color: var(--pumpkin); }
+
+        .pm-colors { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pm-color-btn {
+            display: flex; align-items: center; gap: 7px; padding: 6px 12px;
+            border-radius: 50px; border: 2px solid var(--border-beige); background: #fff;
+            font-size: 12.5px; font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .pm-color-btn.active { border-color: var(--pumpkin); background: var(--pumpkin-light); }
+        .color-dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
+
+        .pm-input, .pm-textarea, .pm-select {
+            width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-beige);
+            border-radius: 8px; background: #fff; font-family: inherit; font-size: 13.5px; color: var(--black);
+        }
+        .pm-input:focus, .pm-textarea:focus, .pm-select:focus { outline: none; border-color: var(--pumpkin); }
+
+        .pm-qty-row {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #fff; border: 1.5px solid var(--border-beige);
+            border-radius: 12px; padding: 12px 16px; gap: 12px; flex-wrap: wrap;
+        }
+        .qty-stepper { display: flex; align-items: center; gap: 10px; }
+        .qty-stepper button {
+            width: 32px; height: 32px; border-radius: 8px; border: none;
+            background: var(--black); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+        }
+        .qty-stepper button:hover { background: var(--pumpkin); }
+        .qty-stepper span { font-weight: 800; font-size: 16px; min-width: 26px; text-align: center; }
+
+        .pm-total-display { text-align: right; }
+        .pm-total-display small { display: block; font-size: 11px; color: var(--text-muted); }
+        .pm-total-display strong { font-size: 22px; color: var(--pumpkin-dark); font-weight: 800; }
+
+        .btn-add-cart-big {
+            width: 100%; background: var(--pumpkin); color: #fff; border: none;
+            padding: 15px; border-radius: 12px; font-size: 15px; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: var(--transition);
+        }
+        .btn-add-cart-big:hover { background: var(--pumpkin-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3); }
+
+        /* CARRINHO */
+        .cart-list { display: flex; flex-direction: column; gap: 12px; max-height: 320px; overflow-y: auto; margin-bottom: 18px; }
+        .cart-item-card {
+            background: #fff; border: 1.5px solid var(--border-beige); border-radius: 12px;
+            padding: 14px; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start;
+        }
+        .cart-item-details h4 { font-size: 15px; color: var(--black); margin-bottom: 4px; }
+        .cart-item-specs { font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+        .cart-item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+        .cart-item-price { font-weight: 800; color: var(--pumpkin-dark); font-size: 16px; }
+        .btn-remove-cart { background: transparent; border: none; color: var(--danger); cursor: pointer; font-size: 12px; font-weight: 600; }
+
+        .checkout-whats-box { background: #fff; border: 1.5px solid var(--border-beige); border-radius: 14px; padding: 18px; }
+        .checkout-whats-box h4 { font-size: 15px; margin-bottom: 12px; color: var(--black); display: flex; align-items: center; gap: 8px; }
+        .checkout-whats-box h4 i { color: var(--pumpkin); }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+        .cart-summary-bar {
+            background: var(--black); color: #fff; border-radius: 12px; padding: 14px 18px;
+            display: flex; justify-content: space-between; align-items: center; margin: 16px 0;
+        }
+        .cart-summary-bar span { font-size: 14px; color: #D5CCC0; }
+        .cart-summary-bar strong { font-size: 22px; color: var(--pumpkin); }
+
+        .btn-send-whatsapp {
+            width: 100%; background: var(--whatsapp); color: #fff; border: none;
+            padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: var(--transition);
+        }
+        .btn-send-whatsapp:hover { background: #1EB954; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35); }
+        .btn-copy-order {
+            width: 100%; background: transparent; color: var(--black); border: 1.5px solid var(--border-beige);
+            padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px;
+        }
+
+        /* FOOTER & MOBILE NAV */
+        .footer { background: var(--black); color: #D5CCC0; margin-top: 50px; padding: 40px 20px 24px; border-top: 4px solid var(--pumpkin); }
+        .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+        .footer h4 { color: var(--pumpkin); font-size: 15px; margin-bottom: 12px; }
+        .footer p, .footer a { font-size: 13px; color: #C9C0B4; text-decoration: none; margin-bottom: 6px; display: block; }
+        .footer a:hover { color: var(--pumpkin); }
+        .footer-map { width: 100%; height: 160px; border: 0; border-radius: 12px; }
+        .footer-bottom { max-width: 1280px; margin: 26px auto 0; padding-top: 18px; border-top: 1px solid #2A2A2A; text-align: center; font-size: 12px; color: #888; }
+
+        .mobile-bottom-nav {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--black); border-top: 2px solid var(--pumpkin); z-index: 1000; padding: 6px 0 8px;
+        }
+        .mobile-bottom-nav-inner { display: flex; justify-content: space-around; }
+        .mob-nav-btn {
+            background: none; border: none; color: #CFC7BC; display: flex; flex-direction: column;
+            align-items: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; position: relative;
+        }
+        .mob-nav-btn i { font-size: 18px; }
+        .mob-nav-btn.active, .mob-nav-btn:hover { color: var(--pumpkin); }
+        .mob-badge { position: absolute; top: -4px; right: -6px; background: var(--pumpkin); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 50px; }
+
+        .toast {
+            position: fixed; top: 20px; right: 20px; background: var(--black); color: #fff;
+            border-left: 4px solid var(--pumpkin); padding: 14px 20px; border-radius: 10px;
+            font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 9999; display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .category-overview-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-card { grid-template-columns: 1fr; padding: 28px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header-search { display: none; }
+            .btn-header-whats span { display: none; }
+            .hero-card h1 { font-size: 24px; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .category-overview-grid { grid-template-columns: 1fr; }
+            .pm-grid { grid-template-columns: 1fr; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+            .mobile-bottom-nav { display: block; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .modal-body-content { padding: 16px; }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .btn-cart-header span.label-txt { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-strip">
+        ⚡ Gráfica Rápida em BH • Impressos, Comunicação Visual, Sublimação, Fotos &amp; Serviços Expressos — Feche seu pedido direto no WhatsApp!
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-wrap" onclick="filtrarCategoria('todas')">
+                <div class="logo-badge">
+                    <img src="https://cdn.awsli.com.br/1636/1636251/arquivos/logo-mundo-criativo-3.png" alt="Mundo Criativo BH">
+                </div>
+                <div class="logo-text">
+                    <strong>mundocriativobh</strong>
+                    <span>Gráfica Rápida</span>
+                </div>
+            </div>
+
+            <div class="header-search">
+                <input type="text" placeholder="Buscar banners, panfletos, apostilas, fotos, sublimação, adesivos..." oninput="buscarProdutos(this.value)">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-header-whats" onclick="abrirWhatsAppDireto()">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Atendente</span>
+                </button>
+                <button class="btn-cart-header" onclick="abrirCarrinho()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="label-txt">Carrinho</span>
+                    <span class="cart-count-pill" id="cartBadgeHeader">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-card">
+            <div>
+                <div class="hero-tag">
+                    <i class="fas fa-print"></i> Mundo Criativo BH • Gráfica Rápida Digital
+                </div>
+                <h1>Impressão de alta qualidade, <span>agilidade</span> e acabamento profissional.</h1>
+                <p>De cartões de visita, banners e adesivos até apostilas, impressão sublimática, fotos e brindes acrílicos. Escolha seu serviço, configure na hora e envie para o nosso WhatsApp!</p>
+                <div class="hero-ctas">
+                    <button class="btn-primary" onclick="document.getElementById('secaoCatalogo').scrollIntoView({behavior:'smooth'})">
+                        <i class="fas fa-th-large"></i> Explorar Produtos &amp; Serviços
+                    </button>
+                    <button class="btn-outline-beige" onclick="abrirWhatsAppDireto()">
+                        <i class="fab fa-whatsapp"></i> Orçamento Personalizado
+                    </button>
+                </div>
+            </div>
+            <div class="hero-steps">
+                <div class="hero-step-item">
+                    <div class="hero-step-num">1</div>
+                    <div><strong>Escolha o produto ou serviço</strong> na categoria desejada</div>
+                </div>
+                <div class="hero-step-item">
+                    <div class="hero-step-num">2</div>
+                    <div><strong>Personalize no modal</strong> (tabelas de medida, papel, cores, páginas)</div>
+                </div>
+                <div class="hero-step-item">
+                    <div class="hero-step-num">3</div>
+                    <div><strong>Envie o carrinho no WhatsApp</strong> para conferência e envio da arte/PDF</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container" id="secaoCatalogo">
+        <div class="section-header">
+            <div>
+                <h2>Setores da <span>Gráfica Rápida</span></h2>
+                <p class="section-subtitle">Organizados por tipo de material e serviço para facilitar sua escolha</p>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 16px; display: none;" id="mobileSearchBox">
+            <input type="text" class="pm-input" placeholder="🔍 Buscar produto ou serviço..." oninput="buscarProdutos(this.value)">
+        </div>
+
+        <div class="category-overview-grid" id="categoryCardsGrid"></div>
+        <div class="categories-pills" id="categoryPills"></div>
+
+        <div class="section-header" style="margin-top: 10px;">
+            <div>
+                <h2 id="tituloCategoriaAtual">Todos os <span>Produtos e Serviços</span></h2>
+                <p class="section-subtitle" id="contadorProdutos">Carregando...</p>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- MODAL INDEPENDENTE DO PRODUTO -->
+    <div class="modal-backdrop" id="productModalBackdrop" onclick="fecharModalSeClicarFora(event, 'productModalBackdrop')">
+        <div class="modal-dialog">
+            <div class="modal-top-bar">
+                <h3 id="pmHeaderTitle"><i class="fas fa-sliders-h"></i> Configurar</h3>
+                <button class="modal-close-btn" onclick="fecharModal('productModalBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content" id="productModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRINHO + WHATSAPP -->
+    <div class="modal-backdrop" id="cartModalBackdrop" onclick="fecharModalSeClicarFora(event, 'cartModalBackdrop')">
+        <div class="modal-dialog" style="max-width: 740px;">
+            <div class="modal-top-bar">
+                <h3><i class="fas fa-shopping-bag"></i> Meu Carrinho de Serviços Gráficos</h3>
+                <button class="modal-close-btn" onclick="fecharModal('cartModalBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content">
+                <div id="cartListContainer" class="cart-list"></div>
+
+                <div id="cartCheckoutArea" style="display: none;">
+                    <div class="checkout-whats-box">
+                        <h4><i class="fas fa-user-check"></i> Seus dados para conferência do atendente</h4>
+                        <div class="form-grid-2">
+                            <input type="text" id="cliNome" class="pm-input" placeholder="Seu Nome Completo *">
+                            <input type="tel" id="cliWhats" class="pm-input" placeholder="Seu WhatsApp (opcional)">
+                        </div>
+                        <div class="form-grid-2">
+                            <select id="cliEntrega" class="pm-select" onchange="toggleEndereco()">
+                                <option value="Retirar na Gráfica (BH)">Retirar na Gráfica (BH)</option>
+                                <option value="Entrega / Motoboy">Entrega / Motoboy</option>
+                            </select>
+                            <select id="cliPagamento" class="pm-select">
+                                <option value="PIX">Pagamento via PIX</option>
+                                <option value="Cartão de Crédito/Débito">Cartão de Crédito / Débito</option>
+                                <option value="Combinar com Atendente">Combinar com o Atendente</option>
+                            </select>
+                        </div>
+                        <div id="boxEndereco" style="display: none; margin-bottom: 10px;">
+                            <input type="text" id="cliEndereco" class="pm-input" placeholder="Endereço completo + Bairro (Belo Horizonte / Região)">
+                        </div>
+                        <textarea id="cliObs" class="pm-textarea" rows="2" placeholder="Observações (ex: já tenho o PDF pronto, preciso de urgência, etc.)"></textarea>
+                    </div>
+
+                    <div class="cart-summary-bar">
+                        <span>Total Estimado:</span>
+                        <strong id="cartTotalValue">R$ 0,00</strong>
+                    </div>
+
+                    <button class="btn-send-whatsapp" onclick="enviarPedidoWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Enviar Tudo para o WhatsApp
+                    </button>
+                    <button class="btn-copy-order" onclick="copiarResumoPedido()">
+                        <i class="far fa-copy"></i> Copiar resumo do pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>Mundo Criativo BH</h4>
+                <p>Gráfica rápida, impressão digital, sublimação, foto produtos e acabamentos em Belo Horizonte.</p>
+            </div>
+            <div>
+                <h4>Nossos Setores</h4>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('comerciais')">Impressos Comerciais</a>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('visual')">Comunicação Visual &amp; Adesivos</a>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('embalagens')">Embalagens Personalizadas</a>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('brindes')">Brindes &amp; Vestuário</a>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('fotos')">Foto Produtos</a>
+                <a href="#secaoCatalogo" onclick="filtrarCategoria('servicos')">Serviços Rápidos &amp; Copiadora</a>
+            </div>
+            <div>
+                <h4>Atendimento WhatsApp</h4>
+                <p><i class="fab fa-whatsapp" style="color: var(--whatsapp);"></i> (31) 99999-9999</p>
+                <p><i class="far fa-clock" style="color: var(--pumpkin);"></i> Seg a Sex: 08h às 18h | Sáb: 08h às 13h</p>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--pumpkin);"></i> Belo Horizonte - MG</p>
+            </div>
+            <div>
+                <h4>Localização</h4>
+                <iframe class="footer-map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.962295221123!2d-43.90060592477376!3d-19.89804098148327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa69b20fa9692c9%3A0xb33eeeba3ff2b188!2sMundo%20Carol!5e1!3m2!1spt-BR!2sbr!4v1777316796998!5m2!1spt-BR!2sbr"
+                    loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Mundo Criativo BH (mundocriativobh) — Gráfica Rápida em Belo Horizonte.
+        </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav">
+        <div class="mobile-bottom-nav-inner">
+            <button class="mob-nav-btn active" onclick="filtrarCategoria('todas'); window.scrollTo({top:0, behavior:'smooth'})">
+                <i class="fas fa-home"></i><span>Início</span>
+            </button>
+            <button class="mob-nav-btn" onclick="toggleBuscaMobile()">
+                <i class="fas fa-search"></i><span>Buscar</span>
+            </button>
+            <button class="mob-nav-btn" onclick="abrirCarrinho()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="mob-badge" id="cartBadgeMob">0</span>
+                <span>Carrinho</span>
+            </button>
+            <button class="mob-nav-btn" onclick="abrirWhatsAppDireto()">
+                <i class="fab fa-whatsapp" style="color: var(--whatsapp);"></i><span>WhatsApp</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO DA GRÁFICA
+       ========================================================================= */
+    const CONFIG_LOJA = {
+        nome: 'Mundo Criativo BH',
+        whatsapp: '5531999999999' // <-- COLOQUE SEU WHATSAPP REAL AQUI
+    };
+
+    /* =========================================================================
+       2. CATEGORIAS PROFISSIONAIS DE GRÁFICA RÁPIDA
+       ========================================================================= */
+    const CATEGORIAS = [
+        { id: 'comerciais', nome: 'Impressos Comerciais',        icone: 'fa-id-card',      desc: 'Panfletos, Cartões de Visita e Ímãs' },
+        { id: 'visual',     nome: 'Comunicação Visual & Adesivos', icone: 'fa-scroll',     desc: 'Banners em Lona e Adesivos em Vinil' },
+        { id: 'embalagens', nome: 'Embalagens Personalizadas',   icone: 'fa-box-open',     desc: 'Sacolas e Caixas com sua marca' },
+        { id: 'brindes',    nome: 'Brindes & Vestuário',         icone: 'fa-tshirt',       desc: 'Camisas, Canecas, Copos e Taças' },
+        { id: 'fotos',      nome: 'Foto Produtos & Álbuns',      icone: 'fa-camera-retro', desc: 'Fotos 10x15/15x20/20x30, Foto Ímã e Álbuns' },
+        { id: 'servicos',   nome: 'Serviços Rápidos & Copiadora', icone: 'fa-layer-group', desc: 'Apostilas, Couchê, Sublimática, Encadernação...' }
+    ];
+
+    /* =========================================================================
+       3. CATÁLOGO DE PRODUTOS E SERVIÇOS (18 ITENS + FÁCIL EXPANSÃO)
+       ========================================================================= */
+    const CATALOGO_PRODUTOS = [
+        // --- 1. IMPRESSOS COMERCIAIS ---
+        {
+            id: 'panfletos',
+            nome: 'Panfletos / Flyers',
+            categoria: 'comerciais',
+            icone: 'fa-copy',
+            destaque: 'Divulgação',
+            precoApartir: 89.00,
+            resumo: 'Couchê 90g ou 115g colorido para campanhas, cardápios e promoções.',
+            modalBuilder: 'panfleto'
+        },
+        {
+            id: 'cartao-visita',
+            nome: 'Cartão de Visita',
+            categoria: 'comerciais',
+            icone: 'fa-id-card',
+            destaque: 'Mais Pedido',
+            precoApartir: 55.00,
+            resumo: 'Couchê 300g com verniz total, fosco ou verniz localizado.',
+            modalBuilder: 'cartao'
+        },
+        {
+            id: 'imas-geladeira',
+            nome: 'Ímãs de Geladeira Comerciais',
+            categoria: 'comerciais',
+            icone: 'fa-magnet',
+            destaque: 'Delivery / Gás',
+            precoApartir: 75.00,
+            resumo: 'Manta magnética total com impressão colorida UV e corte reto ou especial.',
+            modalBuilder: 'imaComercial'
+        },
+
+        // --- 2. COMUNICAÇÃO VISUAL & ADESIVOS ---
+        {
+            id: 'banners',
+            nome: 'Banners & Faixas em Lona',
+            categoria: 'visual',
+            icone: 'fa-scroll',
+            destaque: 'Tabela Medidas',
+            precoApartir: 49.90,
+            resumo: 'Lona 440g alta resolução com bastão e corda ou ilhós.',
+            modalBuilder: 'banner'
+        },
+        {
+            id: 'adesivos-vinil',
+            nome: 'Adesivos em Vinil',
+            categoria: 'visual',
+            icone: 'fa-sticky-note',
+            destaque: 'À Prova d\'Água',
+            precoApartir: 35.00,
+            resumo: 'Vinil brilho, fosco ou transparente. Rótulos, vitrines e etiquetas.',
+            modalBuilder: 'adesivo'
+        },
+
+        // --- 3. EMBALAGENS PERSONALIZADAS ---
+        {
+            id: 'sacolas-personalizadas',
+            nome: 'Sacolas Personalizadas',
+            categoria: 'embalagens',
+            icone: 'fa-bag-shopping',
+            destaque: 'Sua Marca',
+            precoApartir: 95.00,
+            resumo: 'Sacolas Kraft ou Offset com alça de cordão ou papel torcido.',
+            modalBuilder: 'sacola'
+        },
+        {
+            id: 'caixas-personalizadas',
+            nome: 'Caixas Personalizadas',
+            categoria: 'embalagens',
+            icone: 'fa-box-open',
+            destaque: 'Sob Medida',
+            precoApartir: 65.00,
+            resumo: 'Caixas para canecas, doces, kits, presentes e envios de e-commerce.',
+            modalBuilder: 'caixa'
+        },
+
+        // --- 4. BRINDES & VESTUÁRIO ---
+        {
+            id: 'camisas-personalizadas',
+            nome: 'Camisas Personalizadas',
+            categoria: 'brindes',
+            icone: 'fa-tshirt',
+            destaque: 'Uniforme / Festa',
+            precoApartir: 39.90,
+            resumo: 'Poliéster, Dry-Fit ou 100% Algodão com estampa frente e/ou costas.',
+            modalBuilder: 'camisa'
+        },
+        {
+            id: 'caneca-personalizada',
+            nome: 'Canecas Personalizadas',
+            categoria: 'brindes',
+            icone: 'fa-mug-hot',
+            destaque: 'Porcelana AAA',
+            precoApartir: 34.90,
+            resumo: 'Caneca branca, interior/alça colorida ou mágica com sua foto ou logo.',
+            modalBuilder: 'caneca'
+        },
+        {
+            id: 'copos-tacas-acrilico',
+            nome: 'Copos e Taças Acrílicas',
+            categoria: 'brindes',
+            icone: 'fa-champagne-glasses',
+            destaque: 'Eventos',
+            precoApartir: 4.90,
+            resumo: 'Long Drink 350ml, Twister 500ml, Taça Gin e Taça Champanhe personalizados.',
+            modalBuilder: 'copoTaca'
+        },
+
+        // --- 5. FOTO PRODUTOS & ÁLBUNS ---
+        {
+            id: 'impressao-fotos',
+            nome: 'Impressão de Fotos',
+            categoria: 'fotos',
+            icone: 'fa-camera-retro',
+            destaque: '10x15 • 15x20 • 20x30',
+            precoApartir: 2.50,
+            resumo: 'Revelação digital em papel fotográfico premium nos principais tamanhos.',
+            modalBuilder: 'fotos'
+        },
+        {
+            id: 'foto-ima',
+            nome: 'Foto Ímã Personalizado',
+            categoria: 'fotos',
+            icone: 'fa-image',
+            destaque: 'Lembrancinha',
+            precoApartir: 6.90,
+            resumo: 'Suas melhores fotos com verso imantado para geladeira e murais.',
+            modalBuilder: 'fotoIma'
+        },
+        {
+            id: 'foto-album',
+            nome: 'Foto Álbum / Fotolivro',
+            categoria: 'fotos',
+            icone: 'fa-book-open',
+            destaque: 'Capa Dura',
+            precoApartir: 89.00,
+            resumo: 'Fotolivros diagramados com capa dura ou flexível para guardar momentos.',
+            modalBuilder: 'fotoAlbum'
+        },
+
+        // --- 6. SERVIÇOS RÁPIDOS & COPIADORA ---
+        {
+            id: 'apostilas-impressao',
+            nome: 'Impressão de Apostilas',
+            categoria: 'servicos',
+            icone: 'fa-book',
+            destaque: 'Calculadora Págs',
+            precoApartir: 12.00,
+            resumo: 'Impressão P&B ou colorida em sulfite 75g/90g com ou sem encadernação.',
+            modalBuilder: 'apostila'
+        },
+        {
+            id: 'impressao-couche',
+            nome: 'Impressão Couchê Avulsa',
+            categoria: 'servicos',
+            icone: 'fa-file-invoice',
+            destaque: 'A4 e A3 Laser',
+            precoApartir: 3.50,
+            resumo: 'Folhas soltas em papel Couchê (115g a 300g) para cardápios, convites e tags.',
+            modalBuilder: 'couche'
+        },
+        {
+            id: 'impressao-sublimatica',
+            nome: 'Impressão Sublimática',
+            categoria: 'servicos',
+            icone: 'fa-fire',
+            destaque: 'Para Prensagem',
+            precoApartir: 4.50,
+            resumo: 'Impressão em papel sublimático fundo azul A4 ou A3 (pronta para estampar).',
+            modalBuilder: 'sublimatica'
+        },
+        {
+            id: 'encadernacao',
+            nome: 'Encadernação',
+            categoria: 'servicos',
+            icone: 'fa-spiral',
+            destaque: 'Espiral / Wire-o',
+            precoApartir: 7.00,
+            resumo: 'Encadernação profissional em Espiral, Wire-o metálico ou Capa Dura.',
+            modalBuilder: 'encadernacao'
+        },
+        {
+            id: 'plastificacao',
+            nome: 'Plastificação (Polaseal)',
+            categoria: 'servicos',
+            icone: 'fa-shield-halved',
+            destaque: 'Na Hora',
+            precoApartir: 5.00,
+            resumo: 'Proteção térmica para documentos, certidões, cardápios e folhas A4/A3.',
+            modalBuilder: 'plastificacao'
+        }
+    ];
+
+    /* =========================================================================
+       4. CONSTRUTORES DE MODAIS INDEPENDENTES POR PRODUTO
+       ========================================================================= */
+    let modalState = {};
+
+    const MODAL_BUILDERS = {
+        // 1. BANNER
+        banner: (prod) => {
+            const tabela = [
+                { label: '60 x 90 cm (Promocional)', preco: 49.90 },
+                { label: '80 x 120 cm (Padrão Loja)', preco: 79.90 },
+                { label: '100 x 150 cm (Grande)', preco: 119.90 },
+                { label: '120 x 180 cm (Destaque)', preco: 169.90 }
+            ];
+            return renderModalComTabela(prod, 'Medida na Tabela', tabela, [
+                { label: 'Acabamento', key: 'acabamento', icon: 'fa-tools', opcoes: [
+                    { txt: 'Bastão e Corda', extra: 0 },
+                    { txt: 'Ilhós', extra: 0 },
+                    { txt: 'Só Refilado', extra: 0 }
+                ]},
+                { label: 'Arte Final', key: 'arte', icon: 'fa-palette', opcoes: [
+                    { txt: 'Tenho Arte Pronta', extra: 0 },
+                    { txt: 'Criar Arte (+R$25)', extra: 25 }
+                ]}
+            ], '⏱️ Produção rápida após aprovação da arte. Precisa de medida fora da tabela? Informe abaixo!');
+        },
+
+        // 2. PANFLETOS
+        panfleto: (prod) => renderModalComTabela(prod, 'Formato & Tiragem', [
+            { label: '1.000 un — 10x15cm (A6) Couchê 90g', preco: 89.00 },
+            { label: '2.500 un — 10x15cm (A6) Couchê 90g', preco: 139.00 },
+            { label: '1.000 un — 15x21cm (A5) Couchê 115g', preco: 169.00 },
+            { label: '5.000 un — 10x15cm (A6) Couchê 90g', preco: 219.00 }
+        ], [
+            { label: 'Impressão', key: 'lados', icon: 'fa-clone', opcoes: [
+                { txt: 'Só Frente (4x0)', extra: 0 },
+                { txt: 'Frente e Verso (4x4) (+R$30)', extra: 30 }
+            ]},
+            { label: 'Arte Final', key: 'arte', icon: 'fa-palette', opcoes: [
+                { txt: 'Tenho Arte Pronta', extra: 0 },
+                { txt: 'Criar Arte (+R$40)', extra: 40 }
+            ]}
+        ], '📄 Papel Couchê brilho com recorte preciso.'),
+
+        // 3. CARTÃO DE VISITA
+        cartao: (prod) => renderModalComTabela(prod, 'Tiragem (9x5cm Couchê 300g)', [
+            { label: '250 Cartões', preco: 55.00 },
+            { label: '500 Cartões', preco: 79.00 },
+            { label: '1.000 Cartões', preco: 109.00 }
+        ], [
+            { label: 'Acabamento', key: 'acabamento', icon: 'fa-sparkles', opcoes: [
+                { txt: 'Verniz Total Brilho', extra: 0 },
+                { txt: 'Fosco + Verniz Localizado (+R$35)', extra: 35 }
+            ]},
+            { label: 'Lados', key: 'lados', icon: 'fa-clone', opcoes: [
+                { txt: '4x0 Só Frente', extra: 0 },
+                { txt: '4x4 Frente e Verso (+R$20)', extra: 20 }
+            ]},
+            { label: 'Arte', key: 'arte', icon: 'fa-palette', opcoes: [
+                { txt: 'Tenho Arte', extra: 0 },
+                { txt: 'Criar Arte (+R$30)', extra: 30 }
+            ]}
+        ], '💼 Cartões encorpados 300g para causar ótima primeira impressão.'),
+
+        // 4. ÍMÃS DE GELADEIRA COMERCIAIS
+        imaComercial: (prod) => renderModalComTabela(prod, 'Tamanho & Tiragem (Manta Total)', [
+            { label: '500 un — 4x5 cm (Mini)', preco: 75.00 },
+            { label: '1.000 un — 4x5 cm (Mini)', preco: 115.00 },
+            { label: '500 un — 5x9 cm (Padrão Cartão)', preco: 135.00 },
+            { label: '1.000 un — 5x9 cm (Padrão Cartão)', preco: 210.00 }
+        ], [
+            { label: 'Acabamento', key: 'acabamento', icon: 'fa-cut', opcoes: [
+                { txt: 'Corte Reto', extra: 0 },
+                { txt: 'Corte Especial / Redondo (+R$35)', extra: 35 },
+                { txt: 'Com Mini Calendário (+R$45)', extra: 45 }
+            ]},
+            { label: 'Arte', key: 'arte', icon: 'fa-palette', opcoes: [
+                { txt: 'Tenho Arte', extra: 0 },
+                { txt: 'Criar Arte (+R$30)', extra: 30 }
+            ]}
+        ], '🧲 Ideal para Gás, Água, Pizzarias, Farmácias e Prestadores de Serviço.'),
+
+        // 5. ADESIVOS VINIL
+        adesivo: (prod) => renderModalComTabela(prod, 'Tabela de Medidas / Pacotes', [
+            { label: '50 Adesivos (5x5 cm)', preco: 35.00 },
+            { label: '100 Adesivos (5x5 cm)', preco: 55.00 },
+            { label: '100 Adesivos (8x8 cm)', preco: 85.00 },
+            { label: 'Metro Quadrado (100x100 cm)', preco: 95.00 }
+        ], [
+            { label: 'Tipo de Vinil', key: 'material', icon: 'fa-fill-drip', opcoes: [
+                { txt: 'Vinil Branco Brilho', extra: 0 },
+                { txt: 'Vinil Branco Fosco', extra: 0 },
+                { txt: 'Vinil Transparente (+R$10)', extra: 10 }
+            ]},
+            { label: 'Corte', key: 'corte', icon: 'fa-cut', opcoes: [
+                { txt: 'Redondo', extra: 0 },
+                { txt: 'Quadrado / Retangular', extra: 0 },
+                { txt: 'Corte Especial Contorno (+R$15)', extra: 15 }
+            ]}
+        ], '💧 Vinil resistente à água, geladeira e freezer.'),
+
+        // 6. SACOLAS PERSONALIZADAS
+        sacola: (prod) => renderModalComTabela(prod, 'Modelo & Quantidade', [
+            { label: '25 Sacolas Kraft P (18x25x9cm)', preco: 95.00 },
+            { label: '25 Sacolas Kraft M (24x33x10cm)', preco: 129.00 },
+            { label: '50 Sacolas Kraft M (24x33x10cm)', preco: 229.00 },
+            { label: '50 Sacolas Couchê Alça Cordão M', preco: 349.00 }
+        ], [
+            { label: 'Personalização', key: 'impressao', icon: 'fa-print', opcoes: [
+                { txt: '1 Lado Colorido / Silk', extra: 0 },
+                { txt: 'Frente e Verso (+R$45)', extra: 45 },
+                { txt: 'Adesivo Personalizado Aplicado', extra: 0 }
+            ]}
+        ], '🛍️ Valorize a entrega da sua loja com sacolas com sua logo.'),
+
+        // 7. CAIXAS PERSONALIZADAS
+        caixa: (prod) => renderModalComTabela(prod, 'Modelo de Caixa (Pacotes)', [
+            { label: '20 Caixinhas p/ Caneca (Personalizada)', preco: 65.00 },
+            { label: '50 Caixas Doces / Kits (20x20cm)', preco: 145.00 },
+            { label: '50 Caixas Envio / E-commerce P', preco: 165.00 },
+            { label: '100 Caixas Sob Medida (Orçar)', preco: 290.00 }
+        ], [
+            { label: 'Material', key: 'material', icon: 'fa-cube', opcoes: [
+                { txt: 'Kraft Natural', extra: 0 },
+                { txt: 'Cartão Branco Triplex', extra: 15 }
+            ]}
+        ], '📦 Informe nas observações o produto que irá dentro da caixa para confirmarmos medidas.'),
+
+        // 8. CAMISAS PERSONALIZADAS
+        camisa: (prod) => {
+            modalState = {
+                produto: prod,
+                medidaObj: { label: 'Poliéster / Dry-Fit (Branca)', preco: 39.90 },
+                cor: 'Branca',
+                tamanho: 'M',
+                estampa: 'Só Frente',
+                qtd: 1,
+                obs: '',
+                _extras: {}
+            };
+            return `
+            <div class="pm-grid">
+                <div class="pm-preview-box">
+                    <div class="pm-img-stage"><i class="fas ${prod.icone}"></i></div>
+                    <h4>${prod.nome}</h4>
+                    <p style="font-size:13px; color:var(--text-muted);">${prod.resumo}</p>
+                    <div class="pm-info-notes">👕 Descontos especiais acima de 10 unidades! Informe tamanhos variados nas observações.</div>
+                </div>
+                <div class="pm-controls">
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-tshirt"></i> 1. Malha &amp; Processo:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="selectChipTable(this, 'Poliéster Sublimação', 39.90)">Poliéster (R$ 39,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Dry-Fit Esportivo', 46.90)">Dry-Fit (R$ 46,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, '100% Algodão DTF', 54.90)">Algodão DTF (R$ 54,90)</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-palette"></i> 2. Cor da Camisa:</span>
+                        <div class="pm-colors">
+                            <button class="pm-color-btn active" onclick="setColorChip(this, 'Branca')"><span class="color-dot" style="background:#fff;"></span> Branca</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Preta')"><span class="color-dot" style="background:#141414;"></span> Preta</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Abóbora/Laranja')"><span class="color-dot" style="background:#FF6B00;"></span> Abóbora</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Cinza Mescla')"><span class="color-dot" style="background:#999;"></span> Cinza</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-ruler"></i> 3. Tamanho:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip" onclick="setChip(this, 'tamanho', 'P', 0)">P</button>
+                            <button class="pm-chip active" onclick="setChip(this, 'tamanho', 'M', 0)">M</button>
+                            <button class="pm-chip" onclick="setChip(this, 'tamanho', 'G', 0)">G</button>
+                            <button class="pm-chip" onclick="setChip(this, 'tamanho', 'GG', 0)">GG</button>
+                            <button class="pm-chip" onclick="setChip(this, 'tamanho', 'Baby Look', 0)">Baby Look</button>
+                            <button class="pm-chip" onclick="setChip(this, 'tamanho', 'Infantil', 0)">Infantil</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-print"></i> 4. Estampa:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="setChip(this, 'estampa', 'Só Frente / Peito', 0)">Só Frente</button>
+                            <button class="pm-chip" onclick="setChip(this, 'estampa', 'Frente + Costas (+R$15)', 15)">Frente + Costas <small>+R$15</small></button>
+                        </div>
+                    </div>
+                    <input type="text" class="pm-input" placeholder="Obs: grade de tamanhos ou detalhes da estampa..." oninput="modalState.obs = this.value">
+                    ${renderRodapeModal(1)}
+                </div>
+            </div>`;
+        },
+
+        // 9. CANECA PERSONALIZADA
+        caneca: (prod) => {
+            modalState = {
+                produto: prod,
+                medidaObj: { label: 'Caneca Porcelana Branca 325ml', preco: 34.90 },
+                cor: 'Branca',
+                embalagem: 'Sem caixinha',
+                qtd: 1,
+                obs: '',
+                _extras: {}
+            };
+            return `
+            <div class="pm-grid">
+                <div class="pm-preview-box">
+                    <div class="pm-img-stage"><i class="fas ${prod.icone}"></i></div>
+                    <h4>${prod.nome}</h4>
+                    <p style="font-size:13px; color:var(--text-muted);">${prod.resumo}</p>
+                </div>
+                <div class="pm-controls">
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-mug-hot"></i> 1. Modelo da Caneca:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="selectChipTable(this, 'Porcelana Branca 325ml', 34.90)">Branca (R$ 34,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Alça e Interior Colorido', 39.90)">Colorida (R$ 39,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Caneca Mágica Preta', 49.90)">Mágica (R$ 49,90)</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-palette"></i> 2. Cor (para alça/interior colorido):</span>
+                        <div class="pm-colors">
+                            <button class="pm-color-btn active" onclick="setColorChip(this, 'Branca')"><span class="color-dot" style="background:#fff;"></span> Branca</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Preta')"><span class="color-dot" style="background:#141414;"></span> Preta</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Laranja/Abóbora')"><span class="color-dot" style="background:#FF6B00;"></span> Laranja</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Rosa')"><span class="color-dot" style="background:#E91E63;"></span> Rosa</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Azul')"><span class="color-dot" style="background:#1976D2;"></span> Azul</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-box"></i> 3. Caixinha de Presente:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="setChip(this, 'embalagem', 'Sem caixinha', 0)">Sem Caixinha</button>
+                            <button class="pm-chip" onclick="setChip(this, 'embalagem', 'Com Caixinha (+R$6)', 6)">Com Caixinha <small>+R$6</small></button>
+                        </div>
+                    </div>
+                    <input type="text" class="pm-input" placeholder="Nome, frase ou tema para personalizar..." oninput="modalState.obs = this.value">
+                    ${renderRodapeModal(1)}
+                </div>
+            </div>`;
+        },
+
+        // 10. COPOS E TAÇAS ACRÍLICAS
+        copoTaca: (prod) => {
+            modalState = {
+                produto: prod,
+                medidaObj: { label: 'Copo Long Drink 350ml', preco: 4.90 },
+                cor: 'Branco',
+                impressao: 'Transfer Colorido 1 Lado',
+                qtd: 10,
+                obs: '',
+                _extras: {}
+            };
+            return `
+            <div class="pm-grid">
+                <div class="pm-preview-box">
+                    <div class="pm-img-stage"><i class="fas ${prod.icone}"></i></div>
+                    <h4>${prod.nome}</h4>
+                    <p style="font-size:13px; color:var(--text-muted);">${prod.resumo}</p>
+                    <div class="pm-info-notes">🥂 Valor por unidade. Pedido sugerido a partir de 10 unidades.</div>
+                </div>
+                <div class="pm-controls">
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-glass-cheers"></i> 1. Modelo:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="selectChipTable(this, 'Long Drink 350ml', 4.90)">Long Drink 350ml (R$4,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Twister 500ml c/ Tampa e Canudo', 8.90)">Twister 500ml (R$8,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Taça Gin 580ml', 11.90)">Taça Gin (R$11,90)</button>
+                            <button class="pm-chip" onclick="selectChipTable(this, 'Taça Champanhe 170ml', 6.90)">Taça Champanhe (R$6,90)</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-palette"></i> 2. Cor do Acrílico:</span>
+                        <div class="pm-colors">
+                            <button class="pm-color-btn active" onclick="setColorChip(this, 'Branco')"><span class="color-dot" style="background:#fff;"></span> Branco</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Preto')"><span class="color-dot" style="background:#141414;"></span> Preto</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Cristal Transparente')"><span class="color-dot" style="background:#E0F7FA;"></span> Cristal</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Neon Laranja')"><span class="color-dot" style="background:#FF6B00;"></span> Laranja</button>
+                            <button class="pm-color-btn" onclick="setColorChip(this, 'Dourado')"><span class="color-dot" style="background:#D4AF37;"></span> Dourado</button>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-print"></i> 3. Impressão:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="setChip(this, 'impressao', 'Transfer 1 Lado', 0)">1 Lado</button>
+                            <button class="pm-chip" onclick="setChip(this, 'impressao', 'Frente e Verso (+R$1,50/un)', 1.50)">Frente e Verso <small>+R$1,50</small></button>
+                        </div>
+                    </div>
+                    <input type="text" class="pm-input" placeholder="Nome, data ou tema do evento..." oninput="modalState.obs = this.value">
+                    ${renderRodapeModal(10)}
+                </div>
+            </div>`;
+        },
+
+        // 11. IMPRESSÃO DE FOTOS (10x15, 15x20, 20x30)
+        fotos: (prod) => renderModalComTabela(prod, 'Tamanho da Foto (Valor Unitário)', [
+            { label: '10 x 15 cm (Tradicional)', preco: 2.50 },
+            { label: '15 x 20 cm (Média)', preco: 6.50 },
+            { label: '20 x 30 cm (A4 / Quadro)', preco: 14.00 },
+            { label: 'Polaroid 8x10 cm c/ Legenda', preco: 3.50 }
+        ], [
+            { label: 'Papel Fotográfico', key: 'papel', icon: 'fa-image', opcoes: [
+                { txt: 'Brilho (Glossy)', extra: 0 },
+                { txt: 'Fosco / Microporoso', extra: 0 }
+            ]}
+        ], '📸 Após enviar o pedido no WhatsApp, você manda as fotos direto na conversa!', 10),
+
+        // 12. FOTO ÍMÃ
+        fotoIma: (prod) => renderModalComTabela(prod, 'Tamanho do Foto Ímã (Unitário)', [
+            { label: 'Polaroid Ímã (7 x 10 cm)', preco: 6.90 },
+            { label: 'Foto Ímã Tradicional (10 x 15 cm)', preco: 12.90 },
+            { label: 'Mini Lembrancinha (5 x 7 cm - Mín. 10)', preco: 4.50 }
+        ], [
+            { label: 'Acabamento', key: 'acabamento', icon: 'fa-sparkles', opcoes: [
+                { txt: 'Brilho c/ Laminação Protetora', extra: 0 },
+                { txt: 'Com Legenda / Data Personalizada', extra: 0 }
+            ]}
+        ], '🧲 Manta magnética inteira atrás da foto.'),
+
+        // 13. FOTO ÁLBUM / FOTOLIVRO
+        fotoAlbum: (prod) => renderModalComTabela(prod, 'Modelo do Fotolivro', [
+            { label: 'Fotolivro 15x20cm — Capa Mole (20 págs)', preco: 89.00 },
+            { label: 'Fotolivro 20x20cm — Capa Dura (20 págs)', preco: 139.00 },
+            { label: 'Fotolivro 20x30cm — Capa Dura Luxo (30 págs)', preco: 199.00 }
+        ], [
+            { label: 'Diagramação', key: 'arte', icon: 'fa-wand-magic-sparkles', opcoes: [
+                { txt: 'Diagramação Simples (Grátis)', extra: 0 },
+                { txt: 'Diagramação Temática (+R$35)', extra: 35 }
+            ]}
+        ], '📖 Páginas em papel couchê espesso com excelente abertura.'),
+
+        // 14. IMPRESSÃO DE APOSTILAS (CALCULADORA INTERATIVA POR PÁGINAS!)
+        apostila: (prod) => {
+            modalState = {
+                produto: prod,
+                corImpressao: 'Preto e Branco',
+                precoPorPag: 0.25,
+                lados: 'Frente e Verso',
+                papel: 'Sulfite 75g',
+                paginas: 60,
+                encadernacao: 'Espiral c/ Capa Transparente',
+                precoEncad: 8.00,
+                qtd: 1,
+                obs: ''
+            };
+            return `
+            <div class="pm-grid">
+                <div class="pm-preview-box">
+                    <div class="pm-img-stage"><i class="fas ${prod.icone}"></i></div>
+                    <h4>${prod.nome}</h4>
+                    <p style="font-size:13px; color:var(--text-muted);">${prod.resumo}</p>
+                    <div class="pm-info-notes">📚 Informe a quantidade total de páginas do seu PDF abaixo para calcularmos na hora!</div>
+                </div>
+                <div class="pm-controls">
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-print"></i> 1. Tipo de Impressão:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="setApostilaCor(this, 'Preto e Branco', 0.25)">Preto e Branco (~R$0,25/pág)</button>
+                            <button class="pm-chip" onclick="setApostilaCor(this, 'Colorida Jato/Laser', 0.70)">Colorida (~R$0,70/pág)</button>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div>
+                            <span class="pm-field-label"><i class="fas fa-file-alt"></i> 2. Nº de Páginas do PDF:</span>
+                            <input type="number" min="1" value="60" class="pm-input" oninput="modalState.paginas = Math.max(1, parseInt(this.value)||1); atualizarTotalApostila();">
+                        </div>
+                        <div>
+                            <span class="pm-field-label"><i class="fas fa-clone"></i> 3. Impressão:</span>
+                            <select class="pm-select" onchange="modalState.lados = this.value">
+                                <option value="Frente e Verso">Frente e Verso (Econômico)</option>
+                                <option value="Só Frente">Só Frente</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="pm-field-label"><i class="fas fa-book-open"></i> 4. Acabamento / Encadernação:</span>
+                        <div class="pm-chips">
+                            <button class="pm-chip active" onclick="setApostilaEncad(this, 'Espiral c/ Capa Transparente', 8.00)">Espiral (+R$8)</button>
+                            <button class="pm-chip" onclick="setApostilaEncad(this, 'Wire-o Metálico', 16.00)">Wire-o (+R$16)</button>
+                            <button class="pm-chip" onclick="setApostilaEncad(this, 'Folhas Soltas / Grampeado', 0)">Sem Espiral (R$0)</button>
+                        </div>
+                    </div>
+                    <input type="text" class="pm-input" placeholder="Tamanho (A4/A5), papel 90g ou outras observações..." oninput="modalState.obs = this.value">
+                    ${renderRodapeModal(1, true)}
+                </div>
+            </div>`;
+        },
+
+        // 15. IMPRESSÃO COUCHÊ AVULSA
+        couche: (prod) => renderModalComTabela(prod, 'Formato & Gramatura (Valor por Folha)', [
+            { label: 'Folha A4 — Couchê 115g / 150g', preco: 3.50 },
+            { label: 'Folha A4 — Couchê 250g / 300g', preco: 5.00 },
+            { label: 'Folha A3 — Couchê 115g / 150g', preco: 6.50 },
+            { label: 'Folha A3 — Couchê 250g / 300g', preco: 9.00 }
+        ], [
+            { label: 'Impressão Laser', key: 'lados', icon: 'fa-clone', opcoes: [
+                { txt: 'Só Frente', extra: 0 },
+                { txt: 'Frente e Verso (+R$2,50/fl)', extra: 2.50 }
+            ]},
+            { label: 'Refile / Corte', key: 'corte', icon: 'fa-cut', opcoes: [
+                { txt: 'Folha Inteira', extra: 0 },
+                { txt: 'Com Refile na Guilhotina', extra: 0 }
+            ]}
+        ], '✨ Ideal para certificados, cardápios, convites, cartazes e tags em pequena quantidade.', 5),
+
+        // 16. IMPRESSÃO SUBLIMÁTICA
+        sublimatica: (prod) => renderModalComTabela(prod, 'Tamanho da Folha Sublimática (Unitário)', [
+            { label: 'Folha A4 (21x29,7cm) — Fundo Azul', preco: 4.50 },
+            { label: 'Folha A3 (29,7x42cm) — Fundo Azul', preco: 8.50 },
+            { label: 'Arte para Caneca (3 artes na A4)', preco: 5.50 }
+        ], [
+            { label: 'Espelhamento do Arquivo', key: 'espelhado', icon: 'fa-arrows-left-right', opcoes: [
+                { txt: 'Já enviar espelhado para prensa', extra: 0 },
+                { txt: 'Impressão normal (sem espelhar)', extra: 0 }
+            ]}
+        ], '🔥 Tinta sublimática original de alta transferência para você prensar em tecidos, canecas e chinelos.', 5),
+
+        // 17. ENCADERNAÇÃO
+        encadernacao: (prod) => renderModalComTabela(prod, 'Tipo & Volume de Folhas', [
+            { label: 'Espiral Simples (até 100 folhas)', preco: 7.00 },
+            { label: 'Espiral Médio/Grande (101 a 300 folhas)', preco: 12.00 },
+            { label: 'Wire-o Metálico (até 150 folhas)', preco: 16.00 },
+            { label: 'Capa Dura (TCC / Livros / Atas)', preco: 45.00 }
+        ], [
+            { label: 'Capa Frontal & Traseira', key: 'capa', icon: 'fa-palette', opcoes: [
+                { txt: 'Frente Transparente + Fundo Preto', extra: 0 },
+                { txt: 'Capa Personalizada Impressa (+R$5)', extra: 5 }
+            ]}
+        ], '📚 Você traz as folhas impressas ou imprime conosco na hora!'),
+
+        // 18. PLASTIFICAÇÃO
+        plastificacao: (prod) => renderModalComTabela(prod, 'Tamanho do Documento (Polaseal)', [
+            { label: 'Documento Pequeno (RG / CPF / Carteirinha)', preco: 5.00 },
+            { label: 'Meio Ofício / A5 (15x21 cm)', preco: 6.50 },
+            { label: 'Folha A4 (21x29,7 cm)', preco: 8.00 },
+            { label: 'Folha A3 (29,7x42 cm)', preco: 15.00 }
+        ], [
+            { label: 'Espessura do Plástico', key: 'espessura', icon: 'fa-shield-halved', opcoes: [
+                { txt: 'Polaseal 0,05mm (Padrão)', extra: 0 },
+                { txt: 'Polaseal 0,07mm (Mais Rígido +R$2)', extra: 2 }
+            ]}
+        ], '🛡️ Acabamento térmico com cantos arredondados e alta durabilidade.')
+    };
+
+    // Construtor reutilizável para modais com tabela + grupos de chips
+    function renderModalComTabela(prod, tituloTabela, linhasTabela, gruposChips, nota, qtdInicial = 1) {
+        modalState = {
+            produto: prod,
+            medidaObj: linhasTabela[0],
+            qtd: qtdInicial,
+            obs: '',
+            _tabela: linhasTabela,
+            _extras: {}
+        };
+        gruposChips.forEach(g => {
+            modalState[g.key] = g.opcoes[0].txt;
+            modalState._extras[g.key] = g.opcoes[0].extra || 0;
+        });
+
+        return `
+        <div class="pm-grid">
+            <div class="pm-preview-box">
+                <div class="pm-img-stage"><i class="fas ${prod.icone}"></i></div>
+                <h4>${prod.nome}</h4>
+                <p style="font-size:13px; color:var(--text-muted);">${prod.resumo}</p>
+                ${nota ? `<div class="pm-info-notes">${nota}</div>` : ''}
+            </div>
+            <div class="pm-controls">
+                <div>
+                    <span class="pm-field-label"><i class="fas fa-table"></i> 1. ${tituloTabela}:</span>
+                    <table class="pm-table">
+                        <thead><tr><th>Opção</th><th>Valor</th></tr></thead>
+                        <tbody>
+                            ${linhasTabela.map((r, i) => `
+                            <tr class="selectable-row ${i===0?'selected':''}" onclick="selectTableIndex(this, ${i})">
+                                <td>${r.label}</td>
+                                <td class="price-cell">R$ ${r.preco.toFixed(2).replace('.', ',')}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                ${gruposChips.map((g, gIdx) => `
+                <div>
+                    <span class="pm-field-label"><i class="fas ${g.icon}"></i> ${gIdx + 2}. ${g.label}:</span>
+                    <div class="pm-chips">
+                        ${g.opcoes.map((op, oIdx) => `
+                        <button type="button" class="pm-chip ${oIdx===0?'active':''}" onclick="setChip(this, '${g.key}', '${op.txt.replace(/'/g, "\\'")}', ${op.extra || 0})">
+                            ${op.txt}
+                        </button>`).join('')}
+                    </div>
+                </div>`).join('')}
+
+                <div>
+                    <span class="pm-field-label"><i class="fas fa-comment-alt"></i> Observações / Detalhes (opcional):</span>
+                    <input type="text" class="pm-input" placeholder="Ex: medida especial, cor, prazo urgente..." oninput="modalState.obs = this.value">
+                </div>
+
+                ${renderRodapeModal(qtdInicial)}
+            </div>
+        </div>`;
+    }
+
+    function renderRodapeModal(qtdInicial = 1, isApostila = false) {
+        return `
+        <div class="pm-qty-row">
+            <div>
+                <span style="font-size:12px; color:var(--text-muted); display:block;">Quantidade</span>
+                <div class="qty-stepper">
+                    <button type="button" onclick="alterarQtdModal(-1, ${isApostila})">−</button>
+                    <span id="pmQtdDisplay">${qtdInicial}</span>
+                    <button type="button" onclick="alterarQtdModal(1, ${isApostila})">+</button>
+                </div>
+            </div>
+            <div class="pm-total-display">
+                <small>Subtotal estimado</small>
+                <strong id="pmTotalDisplay">R$ 0,00</strong>
+            </div>
+        </div>
+        <button type="button" class="btn-add-cart-big" onclick="adicionarModalAoCarrinho(${isApostila})">
+            <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+        </button>`;
+    }
+
+    /* =========================================================================
+       5. CONTROLES DOS MODAIS
+       ========================================================================= */
+    function abrirProdutoModal(productId) {
+        const prod = CATALOGO_PRODUTOS.find(p => p.id === productId);
+        if (!prod) return;
+        document.getElementById('pmHeaderTitle').innerHTML = `<i class="fas ${prod.icone}"></i> ${prod.nome}`;
+        document.getElementById('productModalBody').innerHTML = MODAL_BUILDERS[prod.modalBuilder](prod);
+
+        if (prod.modalBuilder === 'apostila') atualizarTotalApostila();
+        else atualizarPrecoModal();
+
+        abrirModal('productModalBackdrop');
+    }
+
+    function selectTableIndex(tr, idx) {
+        tr.closest('tbody').querySelectorAll('tr').forEach(r => r.classList.remove('selected'));
+        tr.classList.add('selected');
+        modalState.medidaObj = modalState._tabela[idx];
+        atualizarPrecoModal();
+    }
+
+    function selectChipTable(btn, label, preco) {
+        btn.parentElement.querySelectorAll('.pm-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalState.medidaObj = { label, preco };
+        atualizarPrecoModal();
+    }
+
+    function setChip(btn, key, value, extraPrice = 0) {
+        btn.parentElement.querySelectorAll('.pm-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalState[key] = value;
+        if (!modalState._extras) modalState._extras = {};
+        modalState._extras[key] = extraPrice;
+        atualizarPrecoModal();
+    }
+
+    function setColorChip(btn, colorName) {
+        btn.parentElement.querySelectorAll('.pm-color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalState.cor = colorName;
+    }
+
+    // Específicos do modal independente de Apostila
+    function setApostilaCor(btn, nome, precoPag) {
+        btn.parentElement.querySelectorAll('.pm-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalState.corImpressao = nome;
+        modalState.precoPorPag = precoPag;
+        atualizarTotalApostila();
+    }
+
+    function setApostilaEncad(btn, nome, precoEncad) {
+        btn.parentElement.querySelectorAll('.pm-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        modalState.encadernacao = nome;
+        modalState.precoEncad = precoEncad;
+        atualizarTotalApostila();
+    }
+
+    function atualizarTotalApostila() {
+        const unit = (modalState.paginas * modalState.precoPorPag) + modalState.precoEncad;
+        const total = unit * (modalState.qtd || 1);
+        document.getElementById('pmTotalDisplay').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function alterarQtdModal(delta, isApostila = false) {
+        modalState.qtd = Math.max(1, (modalState.qtd || 1) + delta);
+        document.getElementById('pmQtdDisplay').textContent = modalState.qtd;
+        if (isApostila) atualizarTotalApostila();
+        else atualizarPrecoModal();
+    }
+
+    function calcularUnitarioModal() {
+        const base = modalState.medidaObj ? modalState.medidaObj.preco : modalState.produto.precoApartir;
+        let extras = 0;
+        if (modalState._extras) Object.values(modalState._extras).forEach(v => extras += (Number(v) || 0));
+        return base + extras;
+    }
+
+    function atualizarPrecoModal() {
+        const total = calcularUnitarioModal() * (modalState.qtd || 1);
+        const el = document.getElementById('pmTotalDisplay');
+        if (el) el.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    /* =========================================================================
+       6. CARRINHO & ENVIO WHATSAPP
+       ========================================================================= */
+    let carrinho = JSON.parse(localStorage.getItem('mc_bh_grafica_cart') || '[]');
+
+    function adicionarModalAoCarrinho(isApostila = false) {
+        let unit = 0;
+        const detalhes = [];
+
+        if (isApostila) {
+            unit = (modalState.paginas * modalState.precoPorPag) + modalState.precoEncad;
+            detalhes.push(`Impressão: ${modalState.corImpressao} (${modalState.lados})`);
+            detalhes.push(`Páginas: ${modalState.paginas} págs`);
+            detalhes.push(`Acabamento: ${modalState.encadernacao}`);
+        } else {
+            unit = calcularUnitarioModal();
+            if (modalState.medidaObj?.label) detalhes.push(`Opção: ${modalState.medidaObj.label}`);
+            Object.keys(modalState).forEach(k => {
+                if (['produto','medidaObj','qtd','obs','_tabela','_extras'].includes(k)) return;
+                if (modalState[k]) detalhes.push(`${k.charAt(0).toUpperCase() + k.slice(1)}: ${modalState[k]}`);
+            });
+        }
+
+        if (modalState.obs && modalState.obs.trim()) detalhes.push(`Obs: ${modalState.obs.trim()}`);
+
+        const total = unit * (modalState.qtd || 1);
+        carrinho.push({
+            id: modalState.produto.id,
+            nome: modalState.produto.nome,
+            qtd: modalState.qtd,
+            subtotal: total,
+            detalhes: detalhes
+        });
+
+        salvarCarrinho();
+        fecharModal('productModalBackdrop');
+        mostrarToast(`✅ ${modalState.produto.nome} adicionado ao carrinho!`);
+    }
+
+    function salvarCarrinho() {
+        localStorage.setItem('mc_bh_grafica_cart', JSON.stringify(carrinho));
+        atualizarBadges();
+    }
+
+    function atualizarBadges() {
+        const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+        document.getElementById('cartBadgeHeader').textContent = totalItens;
+        document.getElementById('cartBadgeMob').textContent = totalItens;
+    }
+
+    function abrirCarrinho() {
+        renderizarCarrinho();
+        abrirModal('cartModalBackdrop');
+    }
+
+    function renderizarCarrinho() {
+        const list = document.getElementById('cartListContainer');
+        const checkoutArea = document.getElementById('cartCheckoutArea');
+
+        if (carrinho.length === 0) {
+            list.innerHTML = `
+                <div style="text-align:center; padding:40px 15px; color:var(--text-muted);">
+                    <i class="fas fa-shopping-bag" style="font-size:46px; color:var(--border-beige); margin-bottom:10px;"></i>
+                    <p style="font-weight:700; color:var(--black);">Seu carrinho está vazio</p>
+                    <span style="font-size:13px;">Selecione os serviços ou impressos no catálogo.</span>
+                </div>`;
+            checkoutArea.style.display = 'none';
+            return;
+        }
+
+        checkoutArea.style.display = 'block';
+        let totalGeral = 0;
+
+        list.innerHTML = carrinho.map((item, idx) => {
+            totalGeral += item.subtotal;
+            return `
+            <div class="cart-item-card">
+                <div class="cart-item-details">
+                    <h4>${item.qtd}x ${item.nome}</h4>
+                    <div class="cart-item-specs">
+                        ${item.detalhes.map(d => `<span>• ${d}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="cart-item-actions">
+                    <span class="cart-item-price">R$ ${item.subtotal.toFixed(2).replace('.', ',')}</span>
+                    <button class="btn-remove-cart" onclick="removerDoCarrinho(${idx})">
+                        <i class="fas fa-trash"></i> Remover
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('cartTotalValue').textContent = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+    }
+
+    function removerDoCarrinho(index) {
+        carrinho.splice(index, 1);
+        salvarCarrinho();
+        renderizarCarrinho();
+    }
+
+    function toggleEndereco() {
+        const tipo = document.getElementById('cliEntrega').value;
+        document.getElementById('boxEndereco').style.display = tipo.includes('Entrega') ? 'block' : 'none';
+    }
+
+    function gerarTextoPedidoWhatsApp() {
+        const nome = document.getElementById('cliNome').value.trim();
+        const whats = document.getElementById('cliWhats').value.trim();
+        const entrega = document.getElementById('cliEntrega').value;
+        const pagamento = document.getElementById('cliPagamento').value;
+        const endereco = document.getElementById('cliEndereco').value.trim();
+        const obsGeral = document.getElementById('cliObs').value.trim();
+
+        let totalGeral = 0;
+        let msg = `🟠 *NOVO PEDIDO - GRÁFICA MUNDO CRIATIVO BH*\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `👤 *Cliente:* ${nome || 'Não informado'}\n`;
+        if (whats) msg += `📱 *WhatsApp:* ${whats}\n`;
+        msg += `🚚 *Recebimento:* ${entrega}\n`;
+        if (entrega.includes('Entrega') && endereco) msg += `📍 *Endereço:* ${endereco}\n`;
+        msg += `💳 *Pagamento:* ${pagamento}\n`;
+        msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `🖨️ *SERVIÇOS / PRODUTOS:*\n\n`;
+
+        carrinho.forEach((item, i) => {
+            totalGeral += item.subtotal;
+            msg += `*${i + 1}. ${item.qtd}x ${item.nome}*\n`;
+            item.detalhes.forEach(d => { msg += `   ▪ ${d}\n`; });
+            msg += `   💰 Subtotal est.: *R$ ${item.subtotal.toFixed(2).replace('.', ',')}*\n\n`;
+        });
+
+        msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+        msg += `💵 *TOTAL ESTIMADO: R$ ${totalGeral.toFixed(2).replace('.', ',')}*\n`;
+        if (obsGeral) msg += `📝 *Obs. Gerais:* ${obsGeral}\n`;
+        msg += `\n_Aguardo atendimento para conferir os detalhes, envio dos arquivos/artes e fechamento!_`;
+        return msg;
+    }
+
+    function enviarPedidoWhatsApp() {
+        const nome = document.getElementById('cliNome').value.trim();
+        if (!nome) {
+            mostrarToast('⚠️ Informe seu Nome antes de enviar o pedido.');
+            document.getElementById('cliNome').focus();
+            return;
+        }
+        window.open(`https://wa.me/${CONFIG_LOJA.whatsapp}?text=${encodeURIComponent(gerarTextoPedidoWhatsApp())}`, '_blank');
+    }
+
+    function copiarResumoPedido() {
+        navigator.clipboard.writeText(gerarTextoPedidoWhatsApp()).then(() => {
+            mostrarToast('📋 Pedido copiado! Cole no WhatsApp.');
+        });
+    }
+
+    function abrirWhatsAppDireto() {
+        window.open(`https://wa.me/${CONFIG_LOJA.whatsapp}?text=${encodeURIComponent('Olá Mundo Criativo BH! Gostaria de um orçamento na gráfica rápida.')}`, '_blank');
+    }
+
+    /* =========================================================================
+       7. VITRINE & FILTROS
+       ========================================================================= */
+    let categoriaAtiva = 'todas';
+    let termoBusca = '';
+
+    function renderizarCategoriasUI() {
+        document.getElementById('categoryCardsGrid').innerHTML = CATEGORIAS.map(cat => {
+            const count = CATALOGO_PRODUTOS.filter(p => p.categoria === cat.id).length;
+            return `
+            <div class="cat-feature-card ${categoriaAtiva === cat.id ? 'active' : ''}" onclick="filtrarCategoria('${cat.id}')">
+                <div class="cat-feature-icon"><i class="fas ${cat.icone}"></i></div>
+                <div>
+                    <h4>${cat.nome}</h4>
+                    <span>${cat.desc} (${count})</span>
+                </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('categoryPills').innerHTML = `
+            <button class="cat-pill ${categoriaAtiva === 'todas' ? 'active' : ''}" onclick="filtrarCategoria('todas')">
+                <i class="fas fa-border-all"></i> Tudo (${CATALOGO_PRODUTOS.length})
+            </button>
+            ${CATEGORIAS.map(cat => `
+                <button class="cat-pill ${categoriaAtiva === cat.id ? 'active' : ''}" onclick="filtrarCategoria('${cat.id}')">
+                    <i class="fas ${cat.icone}"></i> ${cat.nome}
+                </button>
+            `).join('')}
+        `;
+    }
+
+    function filtrarCategoria(catId) {
+        categoriaAtiva = catId;
+        renderizarCategoriasUI();
+        renderizarProdutos();
+    }
+
+    function buscarProdutos(valor) {
+        termoBusca = valor.trim().toLowerCase();
+        renderizarProdutos();
+    }
+
+    function renderizarProdutos() {
+        const grid = document.getElementById('productsGrid');
+        let lista = CATALOGO_PRODUTOS;
+        if (categoriaAtiva !== 'todas') lista = lista.filter(p => p.categoria === categoriaAtiva);
+        if (termoBusca) lista = lista.filter(p => p.nome.toLowerCase().includes(termoBusca) || p.resumo.toLowerCase().includes(termoBusca));
+
+        const catObj = CATEGORIAS.find(c => c.id === categoriaAtiva);
+        document.getElementById('tituloCategoriaAtual').innerHTML = catObj
+            ? `${catObj.nome} <span>(${lista.length})</span>`
+            : `Todos os <span>Produtos e Serviços</span>`;
+        document.getElementById('contadorProdutos').textContent = `${lista.length} itens prontos para configurar e enviar pelo WhatsApp`;
+
+        if (lista.length === 0) {
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">Nenhum serviço encontrado para "${termoBusca}".</div>`;
+            return;
+        }
+
+        grid.innerHTML = lista.map(prod => {
+            const catNome = CATEGORIAS.find(c => c.id === prod.categoria)?.nome || '';
+            return `
+            <div class="product-card" onclick="abrirProdutoModal('${prod.id}')">
+                <div class="product-thumb">
+                    <span class="product-badge-cat">${catNome}</span>
+                    ${prod.destaque ? `<span class="product-badge-highlight">${prod.destaque}</span>` : ''}
+                    <i class="fas ${prod.icone} icon-fallback"></i>
+                </div>
+                <div class="product-body">
+                    <h3>${prod.nome}</h3>
+                    <p>${prod.resumo}</p>
+                    <div class="product-price-box">
+                        <div>
+                            <small>A partir de</small>
+                            <strong>R$ ${prod.precoApartir.toFixed(2).replace('.', ',')}</strong>
+                        </div>
+                        <i class="fas fa-arrow-circle-right" style="font-size:22px; color:var(--pumpkin);"></i>
+                    </div>
+                    <button class="btn-configurar">
+                        <i class="fas fa-sliders-h"></i> Configurar &amp; Orçar
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    /* =========================================================================
+       8. MODAIS & TOAST
+       ========================================================================= */
+    function abrirModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function fecharModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+    function fecharModalSeClicarFora(e, id) { if (e.target.id === id) fecharModal(id); }
+
+    function toggleBuscaMobile() {
+        const box = document.getElementById('mobileSearchBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        if (box.style.display === 'block') {
+            box.querySelector('input').focus();
+            document.getElementById('secaoCatalogo').scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function mostrarToast(msg) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderizarCategoriasUI();
+        renderizarProdutos();
+        atualizarBadges();
+    });
+    </script>
+</body>
+</html>
