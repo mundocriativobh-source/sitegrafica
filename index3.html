@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <meta name="description" content="Mundo Criativo BH - Gráfica Rápida, Impressos, Comunicação Visual, Sublimação e Personalizados em Belo Horizonte.">
+    <meta name="description" content="Mundo Criativo BH - Gráfica Rápida, Impressos, Comunicação Visual, Sublimação, Fotos e Personalizados em Belo Horizonte.">
     <title>Mundo Criativo BH | Gráfica Rápida & Personalizados</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,17 +54,19 @@
         body.checkout-ativo { padding-bottom: 0; overflow: hidden; }
         body.checkout-ativo .top-strip, body.checkout-ativo .header, body.checkout-ativo .mobile-bottom-nav { display: none !important; }
 
+        /* TOPO & HEADER */
         .top-strip { background: var(--pumpkin); color: #fff; text-align: center; font-size: 12px; font-weight: 600; padding: 6px 12px; }
         .header { background: var(--black); position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--pumpkin); box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
         .header-container { max-width: 1280px; margin: 0 auto; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
         .logo-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
         .logo-badge { background: var(--bg-beige-light); padding: 5px 11px; border-radius: 10px; border: 2px solid var(--pumpkin); display: flex; align-items: center; }
-        .logo-badge img { height: 38px; width: auto; object-fit: contain; }
+        .logo-badge img { height: 38px; width: auto; object-fit: contain; display: block; }
         .logo-text strong { color: #fff; font-size: 16px; display: block; line-height: 1.1; }
         .logo-text span { color: var(--pumpkin); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
 
         .header-search { flex: 1; max-width: 440px; position: relative; }
         .header-search input { width: 100%; background: var(--black-soft); border: 1.5px solid #383838; color: #fff; padding: 10px 40px 10px 16px; border-radius: 50px; font-size: 13.5px; }
+        .header-search input::placeholder { color: #aaa; }
         .header-search input:focus { outline: none; border-color: var(--pumpkin); }
         .header-search i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--pumpkin); }
 
@@ -84,7 +86,22 @@
         .dropdown-item:hover { background: var(--beige-light); color: var(--pumpkin-dark); }
         .dropdown-item i { width: 18px; color: var(--pumpkin); }
 
+        /* MAIN */
         .main-container { max-width: 1280px; margin: 20px auto; padding: 0 18px; }
+
+        /* CARROSSEL DE BANNERS */
+        .banner-carousel { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 20px; display: none; background: var(--black); box-shadow: var(--shadow); }
+        .banner-carousel .slide { display: none; width: 100%; }
+        .banner-carousel .slide.active { display: block; }
+        .banner-carousel img { width: 100%; max-height: 340px; object-fit: cover; display: block; }
+        .banner-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(20,20,20,0.65); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 5; }
+        .banner-arrow.prev { left: 12px; }
+        .banner-arrow.next { right: 12px; }
+        .banner-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 5; }
+        .banner-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.45); cursor: pointer; }
+        .banner-dot.active { background: var(--pumpkin); transform: scale(1.2); }
+
+        /* HERO */
         .hero-card { background: linear-gradient(135deg, var(--black) 0%, #26211C 100%); border-radius: 18px; padding: 30px 34px; color: #fff; margin-bottom: 24px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; border: 1px solid #302A24; box-shadow: var(--shadow); }
         .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 107, 0, 0.18); color: var(--pumpkin); border: 1px solid rgba(255, 107, 0, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; }
         .hero-card h1 { font-size: 28px; line-height: 1.2; margin-bottom: 10px; }
@@ -94,9 +111,7 @@
         .hero-step { display: flex; align-items: center; gap: 10px; }
         .hero-step b { width: 24px; height: 24px; background: var(--pumpkin); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-        .banner-carousel { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 20px; display: none; }
-        .banner-carousel img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
-
+        /* CATEGORIAS & PRODUTOS */
         .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
         .section-header h2 { font-size: 22px; color: var(--black); font-weight: 800; }
         .section-header h2 span { color: var(--pumpkin); }
@@ -117,7 +132,7 @@
         .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
         .product-card { background: var(--bg-card); border: 1.5px solid var(--border-beige); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: var(--transition); }
         .product-card:hover { transform: translateY(-4px); border-color: var(--pumpkin); box-shadow: var(--shadow-hover); }
-        .product-thumb { height: 180px; background: var(--bg-beige-light); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-beige); }
+        .product-thumb { height: 185px; background: var(--bg-beige-light); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-beige); }
         .product-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .product-thumb i.fallback { font-size: 50px; color: var(--black-soft); }
         .badge-cat { position: absolute; top: 9px; left: 9px; background: var(--black); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 50px; }
@@ -132,9 +147,10 @@
         .btn-card { width: 100%; background: var(--black); color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: var(--transition); }
         .product-card:hover .btn-card { background: var(--pumpkin); }
 
+        /* MODAIS */
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 20, 20, 0.78); backdrop-filter: blur(4px); z-index: 2000; overflow-y: auto; padding: 16px 12px; }
         .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
-        .modal-dialog { background: var(--bg-beige-light); width: 100%; max-width: 900px; border-radius: 18px; overflow: hidden; border: 2px solid var(--border-beige); margin: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
+        .modal-dialog { background: var(--bg-beige-light); width: 100%; max-width: 920px; border-radius: 18px; overflow: hidden; border: 2px solid var(--border-beige); margin: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
         .modal-top-bar { background: var(--black); color: #fff; padding: 15px 22px; border-bottom: 3px solid var(--pumpkin); display: flex; justify-content: space-between; align-items: center; }
         .modal-top-bar h3 { font-size: 17.5px; display: flex; align-items: center; gap: 9px; }
         .modal-top-bar h3 i { color: var(--pumpkin); }
@@ -144,7 +160,7 @@
 
         .pm-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 22px; }
         .pm-preview { background: #fff; border: 1.5px solid var(--border-beige); border-radius: 14px; padding: 14px; height: fit-content; }
-        .pm-stage { height: 240px; background: var(--bg-beige); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .pm-stage { height: 245px; background: var(--bg-beige); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
         .pm-stage img { width: 100%; height: 100%; object-fit: contain; }
         .pm-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
         .pm-thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 2px solid var(--border-beige); cursor: pointer; }
@@ -332,7 +348,12 @@
                 <span style="font-size:13px; color:var(--text-muted);" id="contadorProdutos">Carregando...</span>
             </div>
 
-            <div class="products-grid" id="productsGrid"></div>
+            <div class="products-grid" id="productsGrid">
+                <div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:28px; color:var(--pumpkin);"></i>
+                    <p style="margin-top:8px;">Carregando produtos...</p>
+                </div>
+            </div>
         </section>
     </main>
 
@@ -374,7 +395,7 @@
         </div>
     </div>
 
-    <!-- CHECKOUT COMPLETO (100% NOSSO SUPABASE) -->
+    <!-- CHECKOUT COMPLETO -->
     <div id="checkoutPage">
         <div class="checkout-topbar">
             <div style="display:flex; align-items:center; gap:12px;">
@@ -386,7 +407,6 @@
 
         <div class="checkout-grid">
             <div>
-                <!-- PASSO 1: IDENTIFICAÇÃO -->
                 <div class="checkout-card">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
                         <span class="step-badge">1</span>
@@ -402,7 +422,6 @@
                     </div>
                 </div>
 
-                <!-- PASSO 2: ENTREGA -->
                 <div class="checkout-card">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
                         <span class="step-badge">2</span>
@@ -441,7 +460,6 @@
             </div>
 
             <div>
-                <!-- RESUMO -->
                 <div class="checkout-card">
                     <h3 style="font-size:16px; margin-bottom:10px;">📋 Resumo do Pedido</h3>
                     <div id="checkoutResumoProdutos" style="font-size:13px; max-height:240px; overflow-y:auto;"></div>
@@ -455,7 +473,6 @@
                     </div>
                 </div>
 
-                <!-- PASSO 3: PAGAMENTO -->
                 <div class="checkout-card">
                     <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
                         <span class="step-badge">3</span>
@@ -518,7 +535,7 @@
         </div>
     </div>
 
-    <!-- MODAL LOGIN / CADASTRO (mc_clientes) -->
+    <!-- MODAL LOGIN / CADASTRO -->
     <div class="modal-backdrop" id="loginModalBackdrop" onclick="fecharSeClicarFora(event, 'loginModalBackdrop')">
         <div class="modal-dialog" style="max-width:500px;">
             <div class="modal-top-bar">
@@ -618,10 +635,10 @@
 
     <script>
     /* =========================================================================
-       1. CONFIGURAÇÃO DO SEU SUPABASE (MUNDO CRIATIVO BH)
+       1. CONEXÃO DIRETA AO SUPABASE DA MUNDO CRIATIVO BH
        ========================================================================= */
-    const SUPA_URL = localStorage.getItem('mc_loja_supa_url') || 'https://yhxlwtriobavncnrymqi.supabase.co';
-    const SUPA_KEY = localStorage.getItem('mc_loja_supa_key') || 'sb_publishable__Yf3O1W735-Il6YnVye19g_XjAqM4Zp';
+    const SUPA_URL = 'https://yhxlwtriobavncnrymqi.supabase.co';
+    const SUPA_KEY = 'sb_publishable__Yf3O1W735-ll6YnVye19g_XjAqM4Zp';
     const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
     let configLoja = { whatsapp: '5531999999999', nome_loja: 'Mundo Criativo BH', chave_pix: '', titular_pix: 'Mundo Criativo BH', cidade_pix: 'Belo Horizonte', desconto_pix_pct: 3 };
@@ -633,6 +650,8 @@
     let chkEntrega = 'Retirada na Loja (BH)';
     let chkPgto = 'PIX';
     let ultimoPedidoGerado = null;
+    let bannerAtual = 0;
+    let bannerTimer = null;
 
     function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -652,7 +671,7 @@
                 document.getElementById('topStripTxt').textContent = configLoja.texto_topo || '';
                 document.getElementById('footerHorario').textContent = configLoja.horario || '';
                 document.getElementById('footerEnd').textContent = configLoja.endereco || '';
-                document.getElementById('footerWhats').innerHTML = `<i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i> ${configLoja.whatsapp || ''}`;
+                document.getElementById('footerWhats').innerHTML = `<i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i> ${esc(configLoja.whatsapp || '')}`;
                 renderizarBanners(configLoja.banners || []);
             }
             categorias = rCat.data || [];
@@ -661,7 +680,7 @@
             renderizarCategorias();
             renderizarProdutos();
         } catch (e) {
-            document.getElementById('productsGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;">Conecte seu Supabase em <code>SUPA_URL</code> e <code>SUPA_KEY</code> no código (ou acesse primeiro o <code>admin.html</code>).</div>`;
+            document.getElementById('productsGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--danger);">Erro ao carregar catálogo: ${esc(e.message)}</div>`;
         }
     }
 
@@ -669,10 +688,39 @@
         const ativos = (banners || []).filter(b => b.ativo !== false && (b.imagem_pc || b.imagem_mobile));
         const box = document.getElementById('bannerCarousel');
         if (ativos.length === 0) { box.style.display = 'none'; return; }
-        const b = ativos[0];
-        const src = (window.innerWidth <= 768 && b.imagem_mobile) ? b.imagem_mobile : (b.imagem_pc || b.imagem_mobile);
-        box.innerHTML = `<img src="${esc(src)}" alt="${esc(b.titulo)}">`;
+        const isMob = window.innerWidth <= 768;
+        box.innerHTML = ativos.map((b, i) => {
+            const src = (isMob && b.imagem_mobile) ? b.imagem_mobile : (b.imagem_pc || b.imagem_mobile);
+            return `<div class="slide ${i===0?'active':''}"><img src="${esc(src)}" alt="${esc(b.titulo)}"></div>`;
+        }).join('') + (ativos.length > 1 ? `
+            <button class="banner-arrow prev" onclick="mudarBanner(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="banner-arrow next" onclick="mudarBanner(1)"><i class="fas fa-chevron-right"></i></button>
+            <div class="banner-dots">${ativos.map((_,i)=>`<span class="banner-dot ${i===0?'active':''}" onclick="irParaBanner(${i})"></span>`).join('')}</div>
+        ` : '');
         box.style.display = 'block';
+        clearInterval(bannerTimer);
+        if (ativos.length > 1) bannerTimer = setInterval(() => mudarBanner(1), 5000);
+    }
+
+    function mudarBanner(dir) {
+        const slides = document.querySelectorAll('#bannerCarousel .slide');
+        const dots = document.querySelectorAll('#bannerCarousel .banner-dot');
+        if (slides.length === 0) return;
+        slides[bannerAtual].classList.remove('active');
+        if (dots[bannerAtual]) dots[bannerAtual].classList.remove('active');
+        bannerAtual = (bannerAtual + dir + slides.length) % slides.length;
+        slides[bannerAtual].classList.add('active');
+        if (dots[bannerAtual]) dots[bannerAtual].classList.add('active');
+    }
+    function irParaBanner(i) {
+        const slides = document.querySelectorAll('#bannerCarousel .slide');
+        const dots = document.querySelectorAll('#bannerCarousel .banner-dot');
+        if (slides.length === 0) return;
+        slides[bannerAtual].classList.remove('active');
+        if (dots[bannerAtual]) dots[bannerAtual].classList.remove('active');
+        bannerAtual = i;
+        slides[bannerAtual].classList.add('active');
+        if (dots[bannerAtual]) dots[bannerAtual].classList.add('active');
     }
 
     function renderizarCategorias() {
@@ -922,7 +970,7 @@
     }
 
     /* =========================================================================
-       4. CARRINHO & CHECKOUT (100% NOSSO SUPABASE)
+       4. CARRINHO & CHECKOUT
        ========================================================================= */
     function salvarCarrinho() { localStorage.setItem('mc_bh_cart_v2', JSON.stringify(carrinho)); atualizarBadges(); }
     function atualizarBadges() { const t = carrinho.reduce((s,i)=>s+(i.qty||1),0); document.getElementById('cartBadgeHeader').textContent = t; document.getElementById('cartBadgeMob').textContent = t; }
@@ -983,7 +1031,6 @@
         const pct = parseFloat(configLoja.desconto_pix_pct) || 0;
         document.getElementById('chkPixTitulo').textContent = pct > 0 ? `PIX (${pct}% de Desconto)` : 'PIX';
         document.getElementById('chkPixSub').textContent = configLoja.chave_pix ? 'QR Code na hora após confirmar' : 'Solicitar chave/QR Code ao atendente no WhatsApp';
-
         atualizarResumoChk();
     }
 
@@ -1037,7 +1084,9 @@
         function crc16(p){ let c=0xFFFF; for(let i=0;i<p.length;i++){ c^=p.charCodeAt(i)<<8; for(let j=0;j<8;j++){ c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } } return c.toString(16).toUpperCase().padStart(4,'0'); }
         function fmt(id,v){ const s=String(v); return id+String(s.length).padStart(2,'0')+s; }
         const valF=(parseFloat(valor)||0).toFixed(2), descL=String(desc||'Pedido').replace(/[^a-zA-Z0-9]/g,'').substring(0,20);
-        let p='000201'+fmt('26','0014br.gov.bcb.pix'+fmt('01',chave))+'520400005303986'+fmt('54',valF)+'5802BR'+fmt('59',nome.substring(0,25))+fmt('60',cidade.substring(0,15))+fmt('62',fmt('05',descL))+'6304';
+        const nomeL=String(nome||'Mundo Criativo BH').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9 ]/g,'').substring(0,25);
+        const cidL=String(cidade||'Belo Horizonte').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9 ]/g,'').substring(0,15);
+        let p='000201'+fmt('26','0014br.gov.bcb.pix'+fmt('01',chave))+'520400005303986'+fmt('54',valF)+'5802BR'+fmt('59',nomeL)+fmt('60',cidL)+fmt('62',fmt('05',descL))+'6304';
         return p+crc16(p);
     }
 
@@ -1133,7 +1182,7 @@
     }
 
     /* =========================================================================
-       5. CONTA DO CLIENTE (EXCLUSIVA EM mc_clientes)
+       5. CONTA DO CLIENTE (mc_clientes)
        ========================================================================= */
     function verificarSessao() {
         const s = localStorage.getItem('mc_bh_cliente');
@@ -1151,6 +1200,10 @@
         else el.classList.remove('show');
     }
     function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+    document.addEventListener('click', (e) => {
+        const dd = document.getElementById('userDropdown'), btn = document.getElementById('btnUserMenu');
+        if (dd && btn && !dd.contains(e.target) && !btn.contains(e.target)) dd.classList.remove('show');
+    });
     function abrirLogin() { abrirModal('loginModalBackdrop'); switchLoginTab('login'); }
     function switchLoginTab(t) {
         document.querySelectorAll('.login-tab').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
