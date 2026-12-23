@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <meta name="description" content="Mundo Criativo BH - Gráfica Rápida, Impressos, Comunicação Visual, Sublimação e Personalizados em Belo Horizonte.">
+    <title>Mundo Criativo BH | Gráfica Rápida & Personalizados</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* =========================================================
+           PALETA OFICIAL: BEGE (PRINCIPAL) + PRETO (SECUNDÁRIA) + ABÓBORA (IMPACTO)
+           ========================================================= */
+        :root {
+            --bg-beige: #F4EDE2;
+            --bg-beige-light: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --border-beige: #E2D6C3;
+
+            --black: #141414;
+            --black-soft: #242424;
+            --text-dark: #1A1A1A;
+            --text-muted: #5C554C;
+
+            --pumpkin: #FF6B00;
+            --pumpkin-dark: #E05600;
+            --pumpkin-light: #FFF0E5;
+
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --whatsapp: #25D366;
+
+            --radius: 14px;
+            --shadow: 0 6px 20px rgba(20, 20, 20, 0.06);
+            --shadow-hover: 0 12px 28px rgba(255, 107, 0, 0.16);
+            --transition: all 0.25s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-beige); color: var(--text-dark);
+            line-height: 1.5; overflow-x: hidden; padding-bottom: 84px;
+        }
+        h1, h2, h3, h4 { font-family: 'Poppins', 'Inter', sans-serif; }
+        body.checkout-ativo { padding-bottom: 0; overflow: hidden; }
+        body.checkout-ativo .top-strip, body.checkout-ativo .header, body.checkout-ativo .mobile-bottom-nav { display: none !important; }
+
+        .top-strip { background: var(--pumpkin); color: #fff; text-align: center; font-size: 12px; font-weight: 600; padding: 6px 12px; }
+        .header { background: var(--black); position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--pumpkin); box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+        .header-container { max-width: 1280px; margin: 0 auto; padding: 11px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .logo-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+        .logo-badge { background: var(--bg-beige-light); padding: 5px 11px; border-radius: 10px; border: 2px solid var(--pumpkin); display: flex; align-items: center; }
+        .logo-badge img { height: 38px; width: auto; object-fit: contain; }
+        .logo-text strong { color: #fff; font-size: 16px; display: block; line-height: 1.1; }
+        .logo-text span { color: var(--pumpkin); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+
+        .header-search { flex: 1; max-width: 440px; position: relative; }
+        .header-search input { width: 100%; background: var(--black-soft); border: 1.5px solid #383838; color: #fff; padding: 10px 40px 10px 16px; border-radius: 50px; font-size: 13.5px; }
+        .header-search input:focus { outline: none; border-color: var(--pumpkin); }
+        .header-search i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--pumpkin); }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .btn-icon-header { background: var(--black-soft); border: 1.5px solid #383838; color: #fff; width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .btn-icon-header:hover { border-color: var(--pumpkin); }
+        .btn-cart-header { background: var(--pumpkin); color: #fff; border: none; padding: 9px 16px; border-radius: 50px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--transition); }
+        .btn-cart-header:hover { background: var(--pumpkin-dark); }
+        .cart-count-pill { background: var(--black); color: #fff; border-radius: 50px; padding: 2px 7px; font-size: 11px; font-weight: 800; }
+        .cliente-nome-pill { color: #e2e8f0; font-size: 12.5px; font-weight: 600; display: none; }
+        .cliente-nome-pill.show { display: inline-block; }
+
+        .user-dropdown { position: relative; }
+        .user-dropdown-menu { display: none; position: absolute; right: 0; top: 46px; background: #fff; min-width: 215px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.22); border: 1px solid var(--border-beige); overflow: hidden; z-index: 1100; }
+        .user-dropdown-menu.show { display: block; }
+        .dropdown-item { padding: 12px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--beige); display: flex; align-items: center; gap: 10px; color: var(--black); }
+        .dropdown-item:hover { background: var(--beige-light); color: var(--pumpkin-dark); }
+        .dropdown-item i { width: 18px; color: var(--pumpkin); }
+
+        .main-container { max-width: 1280px; margin: 20px auto; padding: 0 18px; }
+        .hero-card { background: linear-gradient(135deg, var(--black) 0%, #26211C 100%); border-radius: 18px; padding: 30px 34px; color: #fff; margin-bottom: 24px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; border: 1px solid #302A24; box-shadow: var(--shadow); }
+        .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 107, 0, 0.18); color: var(--pumpkin); border: 1px solid rgba(255, 107, 0, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 11.5px; font-weight: 700; margin-bottom: 10px; }
+        .hero-card h1 { font-size: 28px; line-height: 1.2; margin-bottom: 10px; }
+        .hero-card h1 span { color: var(--pumpkin); }
+        .hero-card p { color: #D5CCC0; font-size: 14px; margin-bottom: 18px; }
+        .hero-steps { background: rgba(244, 237, 226, 0.06); border: 1px solid rgba(244, 237, 226, 0.14); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+        .hero-step { display: flex; align-items: center; gap: 10px; }
+        .hero-step b { width: 24px; height: 24px; background: var(--pumpkin); color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+        .banner-carousel { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 20px; display: none; }
+        .banner-carousel img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+        .section-header h2 { font-size: 22px; color: var(--black); font-weight: 800; }
+        .section-header h2 span { color: var(--pumpkin); }
+
+        .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+        .cat-card { background: var(--bg-beige-light); border: 1.5px solid var(--border-beige); border-radius: var(--radius); padding: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: var(--transition); }
+        .cat-card:hover, .cat-card.active { border-color: var(--pumpkin); background: #fff; transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+        .cat-icon { width: 54px; height: 54px; border-radius: 12px; background: var(--black); color: var(--pumpkin); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
+        .cat-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .cat-card h4 { font-size: 14.5px; color: var(--black); }
+        .cat-card span { font-size: 12px; color: var(--text-muted); }
+
+        .pills-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none; }
+        .pills-bar::-webkit-scrollbar { display: none; }
+        .pill-btn { background: var(--bg-beige-light); border: 1.5px solid var(--border-beige); color: var(--black); padding: 8px 16px; border-radius: 50px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: var(--transition); }
+        .pill-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .product-card { background: var(--bg-card); border: 1.5px solid var(--border-beige); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-4px); border-color: var(--pumpkin); box-shadow: var(--shadow-hover); }
+        .product-thumb { height: 180px; background: var(--bg-beige-light); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-beige); }
+        .product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .product-thumb i.fallback { font-size: 50px; color: var(--black-soft); }
+        .badge-cat { position: absolute; top: 9px; left: 9px; background: var(--black); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 50px; }
+        .badge-dest { position: absolute; top: 9px; right: 9px; background: var(--pumpkin); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 50px; }
+
+        .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+        .product-body h3 { font-size: 15px; color: var(--black); margin-bottom: 4px; }
+        .product-body p { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .price-box { background: var(--bg-beige-light); border: 1px solid var(--border-beige); border-radius: 10px; padding: 8px 11px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .price-box small { display: block; font-size: 10.5px; color: var(--text-muted); }
+        .price-box strong { font-size: 16.5px; color: var(--pumpkin-dark); font-weight: 800; }
+        .btn-card { width: 100%; background: var(--black); color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: var(--transition); }
+        .product-card:hover .btn-card { background: var(--pumpkin); }
+
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 20, 20, 0.78); backdrop-filter: blur(4px); z-index: 2000; overflow-y: auto; padding: 16px 12px; }
+        .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+        .modal-dialog { background: var(--bg-beige-light); width: 100%; max-width: 900px; border-radius: 18px; overflow: hidden; border: 2px solid var(--border-beige); margin: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
+        .modal-top-bar { background: var(--black); color: #fff; padding: 15px 22px; border-bottom: 3px solid var(--pumpkin); display: flex; justify-content: space-between; align-items: center; }
+        .modal-top-bar h3 { font-size: 17.5px; display: flex; align-items: center; gap: 9px; }
+        .modal-top-bar h3 i { color: var(--pumpkin); }
+        .modal-close-btn { background: #2c2c2c; color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+        .modal-close-btn:hover { background: var(--pumpkin); }
+        .modal-body-content { padding: 22px; }
+
+        .pm-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 22px; }
+        .pm-preview { background: #fff; border: 1.5px solid var(--border-beige); border-radius: 14px; padding: 14px; height: fit-content; }
+        .pm-stage { height: 240px; background: var(--bg-beige); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 10px; }
+        .pm-stage img { width: 100%; height: 100%; object-fit: contain; }
+        .pm-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .pm-thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 2px solid var(--border-beige); cursor: pointer; }
+        .pm-thumbs img.active { border-color: var(--pumpkin); }
+        .pm-prazo-box { background: var(--pumpkin-light); border-left: 4px solid var(--pumpkin); padding: 9px 12px; border-radius: 8px; font-size: 12.5px; margin-top: 8px; }
+
+        .pm-controls { display: flex; flex-direction: column; gap: 14px; }
+        .pm-label { font-size: 13px; font-weight: 700; color: var(--black); margin-bottom: 6px; display: block; }
+        .pm-label span.req { color: var(--danger); }
+
+        .pm-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border-beige); }
+        .pm-table th { background: var(--black); color: #fff; font-size: 12px; padding: 9px 12px; text-align: left; }
+        .pm-table td { padding: 9px 12px; font-size: 13px; border-bottom: 1px solid var(--border-beige); }
+        .pm-table tr.sel-row { cursor: pointer; }
+        .pm-table tr.sel-row:hover { background: var(--pumpkin-light); }
+        .pm-table tr.sel-row.selected { background: var(--pumpkin-light); outline: 2px solid var(--pumpkin); outline-offset: -2px; font-weight: 700; }
+
+        .pm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pm-chip { background: #fff; border: 1.5px solid var(--border-beige); color: var(--black); padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .pm-chip.active { background: var(--black); color: #fff; border-color: var(--black); }
+        .pm-chip small { color: var(--pumpkin); margin-left: 3px; }
+
+        .pm-color-btn { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 50px; border: 2px solid var(--border-beige); background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .pm-color-btn.active { border-color: var(--pumpkin); background: var(--pumpkin-light); }
+        .color-dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
+
+        .pm-input, .pm-select, .pm-textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-beige); border-radius: 8px; font-family: inherit; font-size: 13.5px; background: #fff; }
+        .pm-input:focus, .pm-select:focus, .pm-textarea:focus { outline: none; border-color: var(--pumpkin); }
+
+        .pm-qty-bar { background: #fff; border: 1.5px solid var(--border-beige); border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .qty-stepper { display: flex; align-items: center; gap: 10px; }
+        .qty-stepper button { width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--black); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .qty-stepper button:hover { background: var(--pumpkin); }
+        .qty-stepper span { font-weight: 800; font-size: 16px; min-width: 26px; text-align: center; }
+
+        .btn-add-big { width: 100%; background: var(--pumpkin); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; }
+        .btn-add-big:hover { background: var(--pumpkin-dark); }
+        .btn-whats-only { background: var(--whatsapp); }
+        .btn-whats-only:hover { background: #1eb954; }
+
+        .cart-item-card { background: #fff; border: 1.5px solid var(--border-beige); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+
+        /* CHECKOUT COMPLETO */
+        #checkoutPage { display: none; position: fixed; inset: 0; z-index: 9999; background: var(--bg-beige); overflow-y: auto; }
+        .checkout-topbar { background: var(--black); color: #fff; padding: 14px 20px; border-bottom: 3px solid var(--pumpkin); position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .checkout-grid { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+        .checkout-card { background: #fff; border-radius: 14px; padding: 20px; border: 1.5px solid var(--border-beige); margin-bottom: 18px; }
+        .step-badge { background: var(--black); color: var(--pumpkin); border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+
+        .opcao-box { background: #fff; border: 2px solid var(--border-beige); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+        .opcao-box.selecionado { border-color: var(--pumpkin); background: var(--pumpkin-light); }
+
+        .login-tabs { display: flex; margin-bottom: 16px; border-bottom: 2px solid var(--border-beige); }
+        .login-tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-weight: 700; color: var(--text-muted); border-bottom: 3px solid transparent; }
+        .login-tab.active { color: var(--pumpkin-dark); border-bottom-color: var(--pumpkin); }
+        .login-panel { display: none; }
+        .login-panel.active { display: block; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { margin-bottom: 11px; }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+        .login-message { padding: 10px; border-radius: 8px; margin-top: 10px; display: none; font-size: 13px; }
+        .login-message.error { display: block; background: #fee2e2; color: #991b1b; }
+
+        .footer { background: var(--black); color: #D5CCC0; margin-top: 44px; padding: 38px 20px 24px; border-top: 4px solid var(--pumpkin); }
+        .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+        .footer h4 { color: var(--pumpkin); font-size: 15px; margin-bottom: 10px; }
+        .footer p, .footer a { font-size: 13px; color: #C9C0B4; text-decoration: none; margin-bottom: 6px; display: block; }
+        .footer-bottom { max-width: 1280px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid #2A2A2A; text-align: center; font-size: 12px; color: #888; }
+
+        .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--black); border-top: 2px solid var(--pumpkin); z-index: 1000; padding: 6px 0 8px; }
+        .mobile-bottom-nav-inner { display: flex; justify-content: space-around; }
+        .mob-nav-btn { background: none; border: none; color: #CFC7BC; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; position: relative; }
+        .mob-nav-btn i { font-size: 18px; }
+        .mob-nav-btn.active { color: var(--pumpkin); }
+        .mob-badge { position: absolute; top: -4px; right: -6px; background: var(--pumpkin); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 50px; }
+
+        .toast { position: fixed; top: 20px; right: 20px; background: var(--black); color: #fff; border-left: 4px solid var(--pumpkin); padding: 13px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; z-index: 99999; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-card { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .header-search { display: none; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .categories-grid { grid-template-columns: 1fr; }
+            .pm-grid, .checkout-grid, .form-row, .footer-grid { grid-template-columns: 1fr; }
+            .mobile-bottom-nav { display: block; }
+            .modal-body-content { padding: 15px; }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .btn-cart-header span.label-txt { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-strip" id="topStripTxt">
+        ⚡ Gráfica Rápida em BH • Impressos, Comunicação Visual, Sublimação, Fotos &amp; Serviços Expressos!
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-wrap" onclick="filtrarCategoria('todas')">
+                <div class="logo-badge">
+                    <img src="https://cdn.awsli.com.br/1636/1636251/arquivos/logo-mundo-criativo-3.png" alt="Mundo Criativo BH">
+                </div>
+                <div class="logo-text">
+                    <strong>mundocriativobh</strong>
+                    <span>Gráfica Rápida</span>
+                </div>
+            </div>
+
+            <div class="header-search">
+                <input type="text" placeholder="Buscar banners, cartões, fotos, sublimação, apostilas..." oninput="buscarProdutos(this.value)">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="header-actions">
+                <span class="cliente-nome-pill" id="clienteNomeHeader"></span>
+                <button class="btn-icon-header" onclick="abrirWhatsAppDireto()" title="WhatsApp">
+                    <i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i>
+                </button>
+                <div class="user-dropdown">
+                    <button class="btn-icon-header" id="btnUserMenu" onclick="toggleUserMenu()" title="Minha Conta">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdown">
+                        <div class="dropdown-item" id="ddLogin" onclick="abrirLogin()"><i class="fas fa-sign-in-alt"></i> Entrar / Cadastrar</div>
+                        <div class="dropdown-item" id="ddDados" style="display:none;" onclick="abrirDadosPessoais()"><i class="fas fa-user-circle"></i> Meus Dados</div>
+                        <div class="dropdown-item" id="ddPedidos" style="display:none;" onclick="abrirMeusPedidos()"><i class="fas fa-box"></i> Meus Pedidos</div>
+                        <div class="dropdown-item" id="ddSair" style="display:none;color:var(--danger);" onclick="sairConta()"><i class="fas fa-sign-out-alt"></i> Sair da Conta</div>
+                    </div>
+                </div>
+                <button class="btn-cart-header" onclick="abrirCarrinho()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="label-txt">Carrinho</span>
+                    <span class="cart-count-pill" id="cartBadgeHeader">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div id="bannerCarousel" class="banner-carousel"></div>
+
+        <section class="hero-card">
+            <div>
+                <div class="hero-tag"><i class="fas fa-print"></i> Mundo Criativo BH • Gráfica Rápida</div>
+                <h1>Impressão de alta qualidade, <span>agilidade</span> e acabamento profissional.</h1>
+                <p>Configure cada produto do seu jeito — escolha tabelas de medidas, cores, acabamentos e adicionais — e finalize pelo site ou diretamente com nosso atendente no WhatsApp.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="btn-add-big" style="width:auto; padding:12px 22px;" onclick="document.getElementById('secaoCatalogo').scrollIntoView({behavior:'smooth'})">
+                        <i class="fas fa-th-large"></i> Ver Catálogo
+                    </button>
+                    <button class="btn-add-big btn-whats-only" style="width:auto; padding:12px 22px;" onclick="abrirWhatsAppDireto()">
+                        <i class="fab fa-whatsapp"></i> Chamar Atendente
+                    </button>
+                </div>
+            </div>
+            <div class="hero-steps">
+                <div class="hero-step"><b>1</b><span>Escolha o produto ou serviço gráfico</span></div>
+                <div class="hero-step"><b>2</b><span>Configure medidas, variações e acabamento</span></div>
+                <div class="hero-step"><b>3</b><span>Finalize o pedido e envie os detalhes ao atendente</span></div>
+            </div>
+        </section>
+
+        <section id="secaoCatalogo">
+            <div class="section-header">
+                <h2>Setores da <span>Gráfica Rápida</span></h2>
+            </div>
+
+            <div id="mobileSearchBox" style="display:none; margin-bottom:14px;">
+                <input type="text" class="pm-input" placeholder="🔍 O que você procura?" oninput="buscarProdutos(this.value)">
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid"></div>
+            <div class="pills-bar" id="subcategoriesBar" style="display:none;"></div>
+
+            <div class="section-header">
+                <h2 id="tituloProdutos">Todos os <span>Produtos</span></h2>
+                <span style="font-size:13px; color:var(--text-muted);" id="contadorProdutos">Carregando...</span>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </main>
+
+    <!-- MODAL DINÂMICO DO PRODUTO -->
+    <div class="modal-backdrop" id="productModalBackdrop" onclick="fecharSeClicarFora(event, 'productModalBackdrop')">
+        <div class="modal-dialog">
+            <div class="modal-top-bar">
+                <h3 id="pmTitle"><i class="fas fa-sliders-h"></i> Produto</h3>
+                <button class="modal-close-btn" onclick="fecharModal('productModalBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content" id="productModalBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRINHO -->
+    <div class="modal-backdrop" id="cartModalBackdrop" onclick="fecharSeClicarFora(event, 'cartModalBackdrop')">
+        <div class="modal-dialog" style="max-width:740px;">
+            <div class="modal-top-bar">
+                <h3><i class="fas fa-shopping-bag"></i> Meu Carrinho</h3>
+                <button class="modal-close-btn" onclick="fecharModal('cartModalBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content">
+                <div id="cartItemsContainer"></div>
+                <div id="cartFooterBox" style="display:none;">
+                    <div style="background:var(--black); color:#fff; padding:14px 18px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; margin:14px 0;">
+                        <span>Subtotal dos Produtos:</span>
+                        <strong id="cartSubtotalDisplay" style="font-size:21px; color:var(--pumpkin);">R$ 0,00</strong>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" class="btn-add-big" style="flex:1.3; min-width:200px;" onclick="abrirCheckout()">
+                            <i class="fas fa-check-circle"></i> Finalizar Pedido (Checkout)
+                        </button>
+                        <button type="button" class="btn-add-big btn-whats-only" style="flex:1; min-width:180px;" onclick="enviarCarrinhoWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Enviar só no WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT COMPLETO (100% NOSSO SUPABASE) -->
+    <div id="checkoutPage">
+        <div class="checkout-topbar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button onclick="fecharCheckout()" style="background:var(--black-soft); color:#fff; border:1px solid #444; width:38px; height:38px; border-radius:8px; cursor:pointer;"><i class="fas fa-arrow-left"></i></button>
+                <h2 style="font-size:18px; margin:0;">Finalizar Pedido — Mundo Criativo BH</h2>
+            </div>
+            <div style="font-size:12.5px; color:#ccc;">① Seus Dados → ② Entrega → ③ Pagamento</div>
+        </div>
+
+        <div class="checkout-grid">
+            <div>
+                <!-- PASSO 1: IDENTIFICAÇÃO -->
+                <div class="checkout-card">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+                        <span class="step-badge">1</span>
+                        <h3 style="font-size:16px;">Seus Dados</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Nome Completo *</label><input type="text" id="chkNome" class="pm-input" placeholder="Seu nome"></div>
+                        <div class="form-group"><label>WhatsApp *</label><input type="tel" id="chkWhats" class="pm-input" placeholder="31999999999" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>E-mail (para acompanhar pedidos)</label><input type="email" id="chkEmail" class="pm-input" placeholder="seu@email.com"></div>
+                        <div class="form-group"><label>CPF / CNPJ (opcional)</label><input type="text" id="chkDoc" class="pm-input" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+                    </div>
+                </div>
+
+                <!-- PASSO 2: ENTREGA -->
+                <div class="checkout-card">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+                        <span class="step-badge">2</span>
+                        <h3 style="font-size:16px;">Recebimento</h3>
+                    </div>
+                    <div class="opcao-box selecionado" onclick="selecionarEntregaChk(this, 'Retirada na Loja (BH)')">
+                        <i class="fas fa-store" style="font-size:20px; color:var(--pumpkin);"></i>
+                        <div>
+                            <strong style="font-size:14px; display:block;">Retirar na Gráfica (Belo Horizonte)</strong>
+                            <small style="color:var(--text-muted);">Grátis · Avisaremos no WhatsApp assim que ficar pronto</small>
+                        </div>
+                    </div>
+                    <div class="opcao-box" onclick="selecionarEntregaChk(this, 'Entrega / Motoboy (Combinar valor)')">
+                        <i class="fas fa-motorcycle" style="font-size:20px; color:var(--black);"></i>
+                        <div>
+                            <strong style="font-size:14px; display:block;">Entrega / Motoboy (BH e Região)</strong>
+                            <small style="color:var(--text-muted);">Atendente confirma a taxa de entrega pelo seu bairro no WhatsApp</small>
+                        </div>
+                    </div>
+                    <div id="chkBoxEndereco" style="display:none; margin-top:12px;">
+                        <div class="form-row">
+                            <div class="form-group"><label>CEP</label><input type="text" id="chkCep" maxlength="8" class="pm-input" oninput="this.value=this.value.replace(/\D/g,''); if(this.value.length===8) buscarCepChk(this.value)"></div>
+                            <div class="form-group"><label>Número *</label><input type="text" id="chkNumero" class="pm-input"></div>
+                        </div>
+                        <div class="form-group"><label>Rua / Avenida *</label><input type="text" id="chkRua" class="pm-input"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Bairro *</label><input type="text" id="chkBairro" class="pm-input"></div>
+                            <div class="form-group"><label>Cidade / Complemento</label><input type="text" id="chkCidade" class="pm-input" value="Belo Horizonte - MG"></div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top:8px;">
+                        <label>Observações / Detalhes para Arte Final</label>
+                        <textarea id="chkObs" class="pm-textarea" rows="2" placeholder="Ex: Já tenho o arquivo em PDF, enviar no WhatsApp..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- RESUMO -->
+                <div class="checkout-card">
+                    <h3 style="font-size:16px; margin-bottom:10px;">📋 Resumo do Pedido</h3>
+                    <div id="checkoutResumoProdutos" style="font-size:13px; max-height:240px; overflow-y:auto;"></div>
+                    <div style="border-top:1px solid var(--border-beige); padding-top:10px; margin-top:10px; display:flex; flex-direction:column; gap:5px; font-size:13.5px;">
+                        <div style="display:flex; justify-content:space-between;"><span>Produtos</span><strong id="chkSubtotal">R$ 0,00</strong></div>
+                        <div id="chkDescPixRow" style="display:none; justify-content:space-between; color:var(--success);"><span>Desconto PIX</span><strong id="chkDescPixVal">- R$ 0,00</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>Prazo de Produção</span><strong id="chkPrazoVal">--</strong></div>
+                        <div style="display:flex; justify-content:space-between; font-size:19px; font-weight:800; color:var(--pumpkin-dark); padding-top:6px; border-top:1px solid var(--border-beige);">
+                            <span>TOTAL</span><span id="chkTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSO 3: PAGAMENTO -->
+                <div class="checkout-card">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span class="step-badge">3</span>
+                        <h3 style="font-size:16px;">Forma de Pagamento</h3>
+                    </div>
+
+                    <div class="opcao-box selecionado" onclick="selecionarPgtoChk(this, 'PIX')">
+                        <i class="fas fa-qrcode" style="font-size:20px; color:var(--success);"></i>
+                        <div>
+                            <strong style="font-size:14px; display:block;" id="chkPixTitulo">PIX</strong>
+                            <small style="color:var(--text-muted);" id="chkPixSub">Pagamento instantâneo</small>
+                        </div>
+                    </div>
+                    <div class="opcao-box" onclick="selecionarPgtoChk(this, 'Cartão (Link / Maquininha)')">
+                        <i class="fas fa-credit-card" style="font-size:20px; color:var(--black);"></i>
+                        <div>
+                            <strong style="font-size:14px; display:block;">Cartão de Crédito / Débito</strong>
+                            <small style="color:var(--text-muted);">Link de pagamento ou maquininha na entrega/retirada</small>
+                        </div>
+                    </div>
+                    <div class="opcao-box" onclick="selecionarPgtoChk(this, 'Combinar com Atendente no WhatsApp')">
+                        <i class="fab fa-whatsapp" style="font-size:20px; color:var(--whatsapp);"></i>
+                        <div>
+                            <strong style="font-size:14px; display:block;">Conferir e Pagar com Atendente</strong>
+                            <small style="color:var(--text-muted);">Registra o pedido e abre o WhatsApp para conferência</small>
+                        </div>
+                    </div>
+
+                    <button id="btnConfirmarPedidoFinal" onclick="finalizarPedidoCheckout()" class="btn-add-big" style="margin-top:10px;">
+                        <i class="fas fa-check-circle"></i> Confirmar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMAÇÃO + WHATSAPP + PIX -->
+    <div class="modal-backdrop" id="confirmacaoBackdrop">
+        <div class="modal-dialog" style="max-width:500px; text-align:center;">
+            <div class="modal-top-bar">
+                <h3><i class="fas fa-check-circle"></i> Pedido Confirmado!</h3>
+                <button class="modal-close-btn" onclick="fecharModal('confirmacaoBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content">
+                <h2 style="color:var(--success); margin-bottom:4px;">Pedido <span id="confNumPedido">#1001</span></h2>
+                <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">Seu pedido foi salvo com sucesso!</p>
+
+                <div id="confPixBox" style="display:none; background:#fff; border:1.5px solid var(--border-beige); border-radius:12px; padding:14px; margin-bottom:14px;">
+                    <div style="font-weight:800; color:var(--pumpkin-dark); font-size:18px; margin-bottom:8px;">PIX: R$ <span id="confPixTotal">0,00</span></div>
+                    <div id="pixQrCode" style="display:inline-block; margin-bottom:8px;"></div>
+                    <div style="font-size:12px; margin-bottom:6px;">Chave: <strong id="confPixChave"></strong></div>
+                    <div id="pixCopiaCola" style="word-break:break-all; font-size:11px; font-family:monospace; background:var(--bg-beige-light); padding:8px; border-radius:8px; max-height:66px; overflow-y:auto; margin-bottom:8px;"></div>
+                    <button class="btn-add-big" style="padding:10px; font-size:13px;" onclick="copiarPix()"><i class="fas fa-copy"></i> Copiar Código PIX</button>
+                </div>
+
+                <button class="btn-add-big btn-whats-only" onclick="abrirPedidoConfirmadoWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido &amp; Artes para o Atendente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN / CADASTRO (mc_clientes) -->
+    <div class="modal-backdrop" id="loginModalBackdrop" onclick="fecharSeClicarFora(event, 'loginModalBackdrop')">
+        <div class="modal-dialog" style="max-width:500px;">
+            <div class="modal-top-bar">
+                <h3><i class="fas fa-user"></i> Sua Conta — Mundo Criativo BH</h3>
+                <button class="modal-close-btn" onclick="fecharModal('loginModalBackdrop')">&times;</button>
+            </div>
+            <div class="modal-body-content">
+                <div class="login-tabs">
+                    <div class="login-tab active" data-tab="login" onclick="switchLoginTab('login')">Entrar</div>
+                    <div class="login-tab" data-tab="cadastro" onclick="switchLoginTab('cadastro')">Cadastrar</div>
+                </div>
+                <div class="login-panel active" id="panelLogin">
+                    <div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" class="pm-input"></div>
+                    <div class="form-group"><label>Senha</label><input type="password" id="loginSenha" class="pm-input" onkeypress="if(event.key==='Enter') fazerLogin()"></div>
+                    <button class="btn-add-big" onclick="fazerLogin()">Entrar</button>
+                    <div id="loginMsg" class="login-message"></div>
+                </div>
+                <div class="login-panel" id="panelCadastro">
+                    <div class="form-group"><label>Nome Completo *</label><input type="text" id="cadNome" class="pm-input"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>WhatsApp *</label><input type="text" id="cadTel" class="pm-input" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+                        <div class="form-group"><label>CPF / CNPJ</label><input type="text" id="cadDoc" class="pm-input" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>E-mail *</label><input type="email" id="cadEmail" class="pm-input"></div>
+                        <div class="form-group"><label>Senha (mín. 6) *</label><input type="password" id="cadSenha" class="pm-input"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>CEP</label><input type="text" id="cadCep" maxlength="8" class="pm-input" oninput="this.value=this.value.replace(/\D/g,''); if(this.value.length===8) buscarCepCad(this.value)"></div>
+                        <div class="form-group"><label>Número</label><input type="text" id="cadNum" class="pm-input"></div>
+                    </div>
+                    <div class="form-group"><label>Endereço</label><input type="text" id="cadEnd" class="pm-input"></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Bairro</label><input type="text" id="cadBairro" class="pm-input"></div>
+                        <div class="form-group"><label>Cidade / UF</label><div style="display:flex;gap:6px;"><input type="text" id="cadCid" class="pm-input" value="Belo Horizonte"><input type="text" id="cadUf" maxlength="2" class="pm-input" value="MG" style="width:65px;"></div></div>
+                    </div>
+                    <button class="btn-add-big" onclick="fazerCadastro()">Criar Minha Conta</button>
+                    <div id="cadMsg" class="login-message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEUS PEDIDOS & MEUS DADOS -->
+    <div class="modal-backdrop" id="meusPedidosBackdrop" onclick="fecharSeClicarFora(event, 'meusPedidosBackdrop')">
+        <div class="modal-dialog" style="max-width:660px;">
+            <div class="modal-top-bar"><h3><i class="fas fa-box"></i> Meus Pedidos</h3><button class="modal-close-btn" onclick="fecharModal('meusPedidosBackdrop')">&times;</button></div>
+            <div class="modal-body-content" id="meusPedidosLista"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="dadosPessoaisBackdrop" onclick="fecharSeClicarFora(event, 'dadosPessoaisBackdrop')">
+        <div class="modal-dialog" style="max-width:520px;">
+            <div class="modal-top-bar"><h3><i class="fas fa-user-circle"></i> Meus Dados</h3><button class="modal-close-btn" onclick="fecharModal('dadosPessoaisBackdrop')">&times;</button></div>
+            <div class="modal-body-content">
+                <div class="form-group"><label>Nome</label><input type="text" id="dpNome" class="pm-input"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>WhatsApp</label><input type="text" id="dpTel" class="pm-input"></div>
+                    <div class="form-group"><label>CEP</label><input type="text" id="dpCep" class="pm-input"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Endereço</label><input type="text" id="dpEnd" class="pm-input"></div>
+                    <div class="form-group"><label>Número</label><input type="text" id="dpNum" class="pm-input"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Bairro</label><input type="text" id="dpBairro" class="pm-input"></div>
+                    <div class="form-group"><label>Cidade</label><input type="text" id="dpCid" class="pm-input"></div>
+                </div>
+                <button class="btn-add-big" onclick="salvarDadosPessoais()">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><h4>Mundo Criativo BH</h4><p>Gráfica rápida, impressão digital, sublimação, fotos e personalizados em Belo Horizonte.</p></div>
+            <div><h4>Atendimento</h4><p id="footerWhats"></p><p id="footerHorario"></p><p id="footerEnd"></p></div>
+            <div><h4>Pedidos &amp; Artes</h4><p>Receba seu pedido ou retire na loja.</p><p>Conferência de arte pelo WhatsApp.</p></div>
+            <div>
+                <h4>Localização</h4>
+                <iframe style="width:100%;height:140px;border:0;border-radius:10px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.962295221123!2d-43.90060592477376!3d-19.89804098148327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa69b20fa9692c9%3A0xb33eeeba3ff2b188!2sMundo%20Carol!5e1!3m2!1spt-BR!2sbr!4v1777316796998!5m2!1spt-BR!2sbr" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Mundo Criativo BH (mundocriativobh)</div>
+    </footer>
+
+    <nav class="mobile-bottom-nav">
+        <div class="mobile-bottom-nav-inner">
+            <button class="mob-nav-btn active" onclick="filtrarCategoria('todas'); window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-home"></i><span>Início</span></button>
+            <button class="mob-nav-btn" onclick="toggleBuscaMobile()"><i class="fas fa-search"></i><span>Buscar</span></button>
+            <button class="mob-nav-btn" onclick="abrirCarrinho()"><i class="fas fa-shopping-bag"></i><span class="mob-badge" id="cartBadgeMob">0</span><span>Carrinho</span></button>
+            <button class="mob-nav-btn" onclick="abrirWhatsAppDireto()"><i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i><span>WhatsApp</span></button>
+        </div>
+    </nav>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <script>
+    /* =========================================================================
+       1. CONFIGURAÇÃO DO SEU SUPABASE (MUNDO CRIATIVO BH)
+       ========================================================================= */
+    const SUPA_URL = localStorage.getItem('mc_loja_supa_url') || 'COLE_AQUI_URL_DO_SEU_SUPABASE';
+    const SUPA_KEY = localStorage.getItem('mc_loja_supa_key') || 'COLE_AQUI_ANON_KEY_DO_SEU_SUPABASE';
+    const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+    let configLoja = { whatsapp: '5531999999999', nome_loja: 'Mundo Criativo BH', chave_pix: '', titular_pix: 'Mundo Criativo BH', cidade_pix: 'Belo Horizonte', desconto_pix_pct: 3 };
+    let categorias = [], subcategorias = [], produtos = [];
+    let catAtiva = 'todas', subAtiva = 'todas', termoBusca = '';
+    let carrinho = JSON.parse(localStorage.getItem('mc_bh_cart_v2') || '[]');
+    let usuarioLogado = null;
+    let pmState = null;
+    let chkEntrega = 'Retirada na Loja (BH)';
+    let chkPgto = 'PIX';
+    let ultimoPedidoGerado = null;
+
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    /* =========================================================================
+       2. CARREGAR VITRINE DO SUPABASE
+       ========================================================================= */
+    async function carregarLoja() {
+        try {
+            const [rCfg, rCat, rSub, rProd] = await Promise.all([
+                supabaseClient.from('mc_config_loja').select('*').eq('id', 1).single(),
+                supabaseClient.from('mc_categorias').select('*').eq('ativo', true).order('ordem').order('id'),
+                supabaseClient.from('mc_subcategorias').select('*').eq('ativo', true).order('ordem').order('id'),
+                supabaseClient.from('mc_produtos').select('*').eq('ativo', true).order('ordem').order('id')
+            ]);
+            if (rCfg.data) {
+                configLoja = rCfg.data;
+                document.getElementById('topStripTxt').textContent = configLoja.texto_topo || '';
+                document.getElementById('footerHorario').textContent = configLoja.horario || '';
+                document.getElementById('footerEnd').textContent = configLoja.endereco || '';
+                document.getElementById('footerWhats').innerHTML = `<i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i> ${configLoja.whatsapp || ''}`;
+                renderizarBanners(configLoja.banners || []);
+            }
+            categorias = rCat.data || [];
+            subcategorias = rSub.data || [];
+            produtos = rProd.data || [];
+            renderizarCategorias();
+            renderizarProdutos();
+        } catch (e) {
+            document.getElementById('productsGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;">Conecte seu Supabase em <code>SUPA_URL</code> e <code>SUPA_KEY</code> no código (ou acesse primeiro o <code>admin.html</code>).</div>`;
+        }
+    }
+
+    function renderizarBanners(banners) {
+        const ativos = (banners || []).filter(b => b.ativo !== false && (b.imagem_pc || b.imagem_mobile));
+        const box = document.getElementById('bannerCarousel');
+        if (ativos.length === 0) { box.style.display = 'none'; return; }
+        const b = ativos[0];
+        const src = (window.innerWidth <= 768 && b.imagem_mobile) ? b.imagem_mobile : (b.imagem_pc || b.imagem_mobile);
+        box.innerHTML = `<img src="${esc(src)}" alt="${esc(b.titulo)}">`;
+        box.style.display = 'block';
+    }
+
+    function renderizarCategorias() {
+        document.getElementById('categoriesGrid').innerHTML = categorias.map(c => {
+            const count = produtos.filter(p => p.categoria_id === c.id).length;
+            const ico = c.imagem_url ? `<img src="${esc(c.imagem_url)}">` : `<i class="fas fa-print"></i>`;
+            return `<div class="cat-card ${catAtiva===c.id?'active':''}" onclick="filtrarCategoria(${c.id})">
+                <div class="cat-icon">${ico}</div>
+                <div><h4>${esc(c.nome)}</h4><span>${esc(c.descricao)} (${count})</span></div>
+            </div>`;
+        }).join('');
+    }
+
+    function filtrarCategoria(id) {
+        catAtiva = id; subAtiva = 'todas';
+        renderizarCategorias(); renderizarSubcategoriasBar(); renderizarProdutos();
+    }
+
+    function renderizarSubcategoriasBar() {
+        const bar = document.getElementById('subcategoriesBar');
+        if (catAtiva === 'todas') { bar.style.display = 'none'; return; }
+        const subs = subcategorias.filter(s => s.categoria_id === catAtiva);
+        if (subs.length === 0) { bar.style.display = 'none'; return; }
+        bar.style.display = 'flex';
+        bar.innerHTML = `<button class="pill-btn ${subAtiva==='todas'?'active':''}" onclick="filtrarSub('todas')">Todos</button>` +
+            subs.map(s => `<button class="pill-btn ${subAtiva===s.id?'active':''}" onclick="filtrarSub(${s.id})">${esc(s.nome)}</button>`).join('');
+    }
+    function filtrarSub(id) { subAtiva = id; renderizarSubcategoriasBar(); renderizarProdutos(); }
+    function buscarProdutos(v) { termoBusca = v.trim().toLowerCase(); renderizarProdutos(); }
+
+    function renderizarProdutos() {
+        let lista = produtos;
+        if (catAtiva !== 'todas') lista = lista.filter(p => p.categoria_id === catAtiva);
+        if (subAtiva !== 'todas') lista = lista.filter(p => p.subcategoria_id === subAtiva);
+        if (termoBusca) lista = lista.filter(p => p.nome.toLowerCase().includes(termoBusca) || (p.descricao_curta||'').toLowerCase().includes(termoBusca) || (p.codigo||'').toLowerCase().includes(termoBusca));
+
+        const catObj = categorias.find(c => c.id === catAtiva);
+        document.getElementById('tituloProdutos').innerHTML = catObj ? `${esc(catObj.nome)} <span>(${lista.length})</span>` : `Todos os <span>Produtos</span>`;
+        document.getElementById('contadorProdutos').textContent = `${lista.length} opções`;
+
+        const grid = document.getElementById('productsGrid');
+        if (lista.length === 0) { grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">Nenhum produto encontrado.</div>`; return; }
+
+        grid.innerHTML = lista.map(p => {
+            const catNome = categorias.find(c => c.id === p.categoria_id)?.nome || '';
+            const img = Array.isArray(p.imagens) && p.imagens[0] ? p.imagens[0] : '';
+            let menorPreco = parseFloat(p.preco_base) || 0;
+            if (p.tem_tabela_precos && Array.isArray(p.tabela_precos) && p.tabela_precos.length > 0) {
+                menorPreco = Math.min(...p.tabela_precos.map(r => parseFloat(r.preco) || 0));
+            }
+            const precoLabel = (p.modo_venda === 'atendente' && menorPreco === 0) ? 'Sob Orçamento' : `R$ ${menorPreco.toFixed(2).replace('.', ',')}`;
+            return `<div class="product-card" onclick="abrirProdutoModal(${p.id})">
+                <div class="product-thumb">
+                    <span class="badge-cat">${esc(catNome)}</span>
+                    ${p.destaque_badge ? `<span class="badge-dest">${esc(p.destaque_badge)}</span>` : ''}
+                    ${img ? `<img src="${esc(img)}" alt="${esc(p.nome)}">` : `<i class="fas fa-print fallback"></i>`}
+                </div>
+                <div class="product-body">
+                    <h3>${esc(p.nome)}</h3>
+                    <p>${esc(p.descricao_curta)}</p>
+                    <div class="price-box">
+                        <div><small>${p.modo_venda==='atendente' && menorPreco===0 ? 'Atendimento' : 'A partir de'}</small><strong>${precoLabel}</strong></div>
+                        <i class="fas fa-arrow-circle-right" style="font-size:20px;color:var(--pumpkin);"></i>
+                    </div>
+                    <button class="btn-card"><i class="fas ${p.modo_venda==='atendente'?'fa-comments':'fa-sliders-h'}"></i> ${p.modo_venda==='atendente'?'Orçar c/ Atendente':'Configurar'}</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    /* =========================================================================
+       3. MODAL DINÂMICO DO PRODUTO
+       ========================================================================= */
+    function abrirProdutoModal(id) {
+        const p = produtos.find(x => x.id === id);
+        if (!p) return;
+        const tabela = (p.tem_tabela_precos && Array.isArray(p.tabela_precos)) ? p.tabela_precos : [];
+        const blocos = Array.isArray(p.blocos_perguntas) ? p.blocos_perguntas : [];
+        const imgs = Array.isArray(p.imagens) ? p.imagens : [];
+
+        pmState = { produto: p, linhaTabela: tabela[0] || null, respostas: {}, qtd: p.qtd_minima || 1, obs: '' };
+        blocos.forEach((b, bIdx) => {
+            if (['radio', 'cor', 'select'].includes(b.tipo) && b.obrigatorio && b.opcoes?.length > 0) pmState.respostas[bIdx] = 0;
+            else if (b.tipo === 'checkbox') pmState.respostas[bIdx] = [];
+            else pmState.respostas[bIdx] = '';
+        });
+
+        document.getElementById('pmTitle').innerHTML = `<i class="fas fa-sliders-h"></i> ${esc(p.nome)}`;
+        document.getElementById('productModalBody').innerHTML = `
+        <div class="pm-grid">
+            <div class="pm-preview">
+                <div class="pm-stage" id="pmStageImg">${imgs[0] ? `<img src="${esc(imgs[0])}">` : `<i class="fas fa-print" style="font-size:70px;color:var(--black-soft);"></i>`}</div>
+                ${imgs.length > 1 ? `<div class="pm-thumbs">${imgs.map((src, i) => `<img src="${esc(src)}" class="${i===0?'active':''}" onclick="trocarFotoModal(this, '${esc(src)}')">`).join('')}</div>` : ''}
+                <h4>${esc(p.nome)}</h4>
+                ${p.codigo ? `<div style="font-size:11.5px;color:var(--text-muted);">Código: ${esc(p.codigo)}</div>` : ''}
+                <p style="font-size:13px;color:var(--text-muted);margin-top:6px;">${esc(p.descricao_completa || p.descricao_curta)}</p>
+                <div class="pm-prazo-box"><strong>⏱️ Prazo de produção:</strong> ${p.prazo_producao > 0 ? p.prazo_producao + ' dia(s) útil(eis)' : 'Imediato'}</div>
+            </div>
+            <div class="pm-controls">
+                ${tabela.length > 0 ? `
+                    <div>
+                        <span class="pm-label">Selecione na Tabela <span class="req">*</span></span>
+                        <table class="pm-table">
+                            <thead><tr><th>Opção</th><th>Detalhe</th><th>Valor</th></tr></thead>
+                            <tbody>${tabela.map((row, idx) => `
+                                <tr class="sel-row ${idx===0?'selected':''}" onclick="selecionarTabelaPM(this, ${idx})">
+                                    <td>${esc(row.titulo)}</td><td>${esc(row.subtitulo || '—')}</td>
+                                    <td style="color:var(--pumpkin-dark);font-weight:700;">R$ ${(parseFloat(row.preco)||0).toFixed(2).replace('.',',')}</td>
+                                </tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>` : ''}
+                ${blocos.map((b, bIdx) => renderBlocoPerguntaPM(b, bIdx)).join('')}
+                <div>
+                    <span class="pm-label">Observações adicionais (opcional)</span>
+                    <input type="text" class="pm-input" placeholder="Ex: Detalhes da arte, medida especial..." oninput="pmState.obs=this.value">
+                </div>
+                <div class="pm-qty-bar">
+                    <div>
+                        <small style="color:var(--text-muted);display:block;font-size:11.5px;">Quantidade (mín: ${p.qtd_minima || 1})</small>
+                        <div class="qty-stepper">
+                            <button type="button" onclick="alterarQtdPM(-1)">−</button>
+                            <span id="pmQtdDisplay">${pmState.qtd}</span>
+                            <button type="button" onclick="alterarQtdPM(1)">+</button>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <small style="color:var(--text-muted);display:block;font-size:11.5px;">${p.modo_venda==='atendente' ? 'Estimativa' : 'Subtotal'}</small>
+                        <strong id="pmTotalDisplay" style="font-size:22px;color:var(--pumpkin-dark);">R$ 0,00</strong>
+                    </div>
+                </div>
+                ${p.modo_venda === 'atendente' ? `
+                    <button type="button" class="btn-add-big btn-whats-only" onclick="enviarProdutoSomenteAtendente()"><i class="fab fa-whatsapp"></i> Enviar Orçamento para o Atendente</button>
+                ` : `
+                    <button type="button" class="btn-add-big" onclick="adicionarProdutoAoCarrinho()"><i class="fas fa-cart-plus"></i> Adicionar ao Carrinho</button>
+                `}
+            </div>
+        </div>`;
+        atualizarPrecoPM();
+        abrirModal('productModalBackdrop');
+    }
+
+    function renderBlocoPerguntaPM(b, bIdx) {
+        const req = b.obrigatorio ? '<span class="req">*</span>' : '';
+        const opcoes = b.opcoes || [];
+        if (b.tipo === 'texto') {
+            return `<div><span class="pm-label">${esc(b.titulo)} ${req}</span><input type="text" class="pm-input" placeholder="${esc(b.placeholder||'Digite aqui...')}" oninput="pmState.respostas[${bIdx}]=this.value"></div>`;
+        }
+        if (b.tipo === 'numero') {
+            const extraTxt = (parseFloat(b.valor_por_unidade)||0) > 0 ? `<small style="color:var(--pumpkin-dark);">(R$ ${parseFloat(b.valor_por_unidade).toFixed(2).replace('.',',')} / un)</small>` : '';
+            return `<div><span class="pm-label">${esc(b.titulo)} ${extraTxt} ${req}</span><input type="number" min="1" class="pm-input" placeholder="${esc(b.placeholder||'0')}" oninput="pmState.respostas[${bIdx}]=parseFloat(this.value)||0; atualizarPrecoPM();"></div>`;
+        }
+        if (b.tipo === 'select') {
+            return `<div><span class="pm-label">${esc(b.titulo)} ${req}</span><select class="pm-select" onchange="pmState.respostas[${bIdx}]=this.value===''?'':parseInt(this.value); atualizarFotoVariacaoPM(${bIdx}, this.value); atualizarPrecoPM();">
+                ${!b.obrigatorio ? '<option value="">— Selecione (Opcional) —</option>' : ''}
+                ${opcoes.map((op, oIdx) => `<option value="${oIdx}" ${pmState.respostas[bIdx]===oIdx?'selected':''}>${esc(op.nome)} ${formatarExtraTexto(op)}</option>`).join('')}
+            </select></div>`;
+        }
+        if (b.tipo === 'cor') {
+            return `<div><span class="pm-label">${esc(b.titulo)} ${req}</span><div class="pm-chips">
+                ${opcoes.map((op, oIdx) => `<button type="button" class="pm-color-btn ${pmState.respostas[bIdx]===oIdx?'active':''}" onclick="selecionarUnicoPM(this, ${bIdx}, ${oIdx})"><span class="color-dot" style="background:${esc(op.cor||'#141414')};"></span> ${esc(op.nome)} ${formatarExtraHtml(op)}</button>`).join('')}
+            </div></div>`;
+        }
+        if (b.tipo === 'checkbox') {
+            return `<div><span class="pm-label">${esc(b.titulo)} ${req} <small style="font-weight:400;color:var(--text-muted);">(opcional / múltipla escolha)</small></span><div class="pm-chips">
+                ${opcoes.map((op, oIdx) => `<button type="button" class="pm-chip" onclick="toggleMultiPM(this, ${bIdx}, ${oIdx})">${esc(op.nome)} ${formatarExtraHtml(op)}</button>`).join('')}
+            </div></div>`;
+        }
+        return `<div><span class="pm-label">${esc(b.titulo)} ${req}</span><div class="pm-chips">
+            ${opcoes.map((op, oIdx) => `<button type="button" class="pm-chip ${pmState.respostas[bIdx]===oIdx?'active':''}" onclick="selecionarUnicoPM(this, ${bIdx}, ${oIdx})">${esc(op.nome)} ${formatarExtraHtml(op)}</button>`).join('')}
+        </div></div>`;
+    }
+
+    function formatarExtraHtml(op) { const v = parseFloat(op.valor)||0; return v > 0 ? `<small>+R$ ${v.toFixed(2).replace('.',',')}${op.tipo_preco==='unitario'?'/un':''}</small>` : ''; }
+    function formatarExtraTexto(op) { const v = parseFloat(op.valor)||0; return v > 0 ? `(+R$ ${v.toFixed(2).replace('.',',')}${op.tipo_preco==='unitario'?'/un':''})` : ''; }
+    function trocarFotoModal(el, src) { document.getElementById('pmStageImg').innerHTML = `<img src="${esc(src)}">`; document.querySelectorAll('.pm-thumbs img').forEach(i=>i.classList.remove('active')); el.classList.add('active'); }
+    function atualizarFotoVariacaoPM(bIdx, oIdx) { const op = pmState.produto.blocos_perguntas?.[bIdx]?.opcoes?.[oIdx]; if(op?.imagem) document.getElementById('pmStageImg').innerHTML = `<img src="${esc(op.imagem)}">`; }
+    function selecionarTabelaPM(tr, idx) { tr.closest('tbody').querySelectorAll('tr').forEach(r=>r.classList.remove('selected')); tr.classList.add('selected'); pmState.linhaTabela = pmState.produto.tabela_precos[idx]; atualizarPrecoPM(); }
+    function selecionarUnicoPM(btn, bIdx, oIdx) { btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); pmState.respostas[bIdx]=oIdx; atualizarFotoVariacaoPM(bIdx, oIdx); atualizarPrecoPM(); }
+    function toggleMultiPM(btn, bIdx, oIdx) { if(!Array.isArray(pmState.respostas[bIdx])) pmState.respostas[bIdx]=[]; const arr=pmState.respostas[bIdx]; const pos=arr.indexOf(oIdx); if(pos>=0){arr.splice(pos,1);btn.classList.remove('active');}else{arr.push(oIdx);btn.classList.add('active');} atualizarPrecoPM(); }
+    function alterarQtdPM(d) { pmState.qtd = Math.max(pmState.produto.qtd_minima||1, pmState.qtd+d); document.getElementById('pmQtdDisplay').textContent = pmState.qtd; atualizarPrecoPM(); }
+
+    function calcularTotalPM() {
+        const p = pmState.produto;
+        let baseUnit = pmState.linhaTabela ? (parseFloat(pmState.linhaTabela.preco)||0) : (parseFloat(p.preco_base)||0);
+        let extraFixo = 0, extraUnit = 0;
+        (p.blocos_perguntas || []).forEach((b, bIdx) => {
+            const resp = pmState.respostas[bIdx];
+            const opcoes = b.opcoes || [];
+            if (b.tipo === 'numero') {
+                const mult = parseFloat(b.valor_por_unidade) || 0;
+                const valNum = parseFloat(resp) || 0;
+                if (mult > 0 && valNum > 0) extraUnit += (mult * valNum);
+            } else if (b.tipo === 'checkbox' && Array.isArray(resp)) {
+                resp.forEach(i => { const op = opcoes[i]; if(op) { if(op.tipo_preco==='unitario') extraUnit += parseFloat(op.valor)||0; else extraFixo += parseFloat(op.valor)||0; } });
+            } else if (['radio','cor','select'].includes(b.tipo) && resp !== '' && resp !== undefined && resp !== null) {
+                const op = opcoes[resp]; if(op) { if(op.tipo_preco==='unitario') extraUnit += parseFloat(op.valor)||0; else extraFixo += parseFloat(op.valor)||0; }
+            }
+        });
+        return ((baseUnit + extraUnit) * pmState.qtd) + extraFixo;
+    }
+
+    function atualizarPrecoPM() {
+        const t = calcularTotalPM();
+        const el = document.getElementById('pmTotalDisplay');
+        if (el) el.textContent = (pmState.produto.modo_venda === 'atendente' && t === 0) ? 'Sob Consulta' : `R$ ${t.toFixed(2).replace('.',',')}`;
+    }
+
+    function validarEColetarDetalhesPM() {
+        const p = pmState.produto, detalhes = [];
+        if (pmState.linhaTabela) detalhes.push(`Opção: ${pmState.linhaTabela.titulo}`);
+        for (let bIdx = 0; bIdx < (p.blocos_perguntas || []).length; bIdx++) {
+            const b = p.blocos_perguntas[bIdx], resp = pmState.respostas[bIdx];
+            if (b.tipo === 'texto' || b.tipo === 'numero') {
+                if (b.obrigatorio && (!resp || String(resp).trim() === '' || resp === 0)) { mostrarToast(`⚠️ Preencha: ${b.titulo}`); return null; }
+                if (resp && String(resp).trim() !== '') detalhes.push(`${b.titulo}: ${resp}`);
+            } else if (b.tipo === 'checkbox') {
+                const arr = Array.isArray(resp) ? resp : [];
+                if (b.obrigatorio && arr.length === 0) { mostrarToast(`⚠️ Selecione em: ${b.titulo}`); return null; }
+                if (arr.length > 0) detalhes.push(`${b.titulo}: ${arr.map(i=>b.opcoes[i]?.nome).filter(Boolean).join(', ')}`);
+            } else {
+                if (b.obrigatorio && (resp === undefined || resp === '' || resp === null)) { mostrarToast(`⚠️ Escolha em: ${b.titulo}`); return null; }
+                if (resp !== undefined && resp !== '' && resp !== null && b.opcoes?.[resp]) detalhes.push(`${b.titulo}: ${b.opcoes[resp].nome}`);
+            }
+        }
+        if (pmState.obs && pmState.obs.trim()) detalhes.push(`Obs: ${pmState.obs.trim()}`);
+        return detalhes;
+    }
+
+    function adicionarProdutoAoCarrinho() {
+        const detalhes = validarEColetarDetalhesPM();
+        if (!detalhes) return;
+        const p = pmState.produto;
+        carrinho.push({ productId: p.id, name: p.nome, qty: pmState.qtd, price: calcularTotalPM(), detalhes, prazoProducao: parseInt(p.prazo_producao)||0 });
+        salvarCarrinho(); fecharModal('productModalBackdrop'); mostrarToast(`✅ "${p.nome}" adicionado ao carrinho!`);
+    }
+
+    function enviarProdutoSomenteAtendente() {
+        const detalhes = validarEColetarDetalhesPM();
+        if (!detalhes) return;
+        const p = pmState.produto, t = calcularTotalPM();
+        let msg = `🟠 *ORÇAMENTO - MUNDO CRIATIVO BH*\n━━━━━━━━━━━━━━━━━━\n🖨️ *Produto:* ${p.nome}\n📦 *Qtd:* ${pmState.qtd}\n`;
+        detalhes.forEach(d => { msg += `▪ ${d}\n`; });
+        if (t > 0) msg += `\n💵 *Estimativa:* R$ ${t.toFixed(2).replace('.',',')}\n`;
+        msg += `\n_Gostaria de confirmar e fechar este pedido!_`;
+        window.open(`https://wa.me/${configLoja.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* =========================================================================
+       4. CARRINHO & CHECKOUT (100% NOSSO SUPABASE)
+       ========================================================================= */
+    function salvarCarrinho() { localStorage.setItem('mc_bh_cart_v2', JSON.stringify(carrinho)); atualizarBadges(); }
+    function atualizarBadges() { const t = carrinho.reduce((s,i)=>s+(i.qty||1),0); document.getElementById('cartBadgeHeader').textContent = t; document.getElementById('cartBadgeMob').textContent = t; }
+
+    function abrirCarrinho() {
+        const list = document.getElementById('cartItemsContainer');
+        const footer = document.getElementById('cartFooterBox');
+        if (carrinho.length === 0) {
+            list.innerHTML = `<div style="text-align:center;padding:34px;color:var(--text-muted);"><i class="fas fa-shopping-bag" style="font-size:42px;color:var(--border-beige);"></i><p style="margin-top:8px;font-weight:700;">Seu carrinho está vazio</p></div>`;
+            footer.style.display = 'none';
+        } else {
+            footer.style.display = 'block';
+            let sub = 0;
+            list.innerHTML = carrinho.map((item, idx) => {
+                sub += item.price;
+                return `<div class="cart-item-card">
+                    <div>
+                        <strong style="font-size:14.5px;">${item.qty}x ${esc(item.name)}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${item.detalhes.map(d=>`<div>• ${esc(d)}</div>`).join('')}</div>
+                        <div style="font-size:11px;color:var(--pumpkin-dark);margin-top:3px;">⏱️ Produção: ${item.prazoProducao}d úteis</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <strong style="color:var(--pumpkin-dark);font-size:15px;">R$ ${item.price.toFixed(2).replace('.',',')}</strong>
+                        <br><button onclick="carrinho.splice(${idx},1);salvarCarrinho();abrirCarrinho();" style="background:none;border:none;color:var(--danger);font-size:12px;cursor:pointer;margin-top:6px;">Remover</button>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('cartSubtotalDisplay').textContent = `R$ ${sub.toFixed(2).replace('.',',')}`;
+        }
+        abrirModal('cartModalBackdrop');
+    }
+
+    function enviarCarrinhoWhatsApp() {
+        let sub = 0, msg = `🟠 *PEDIDO PARA CONFERÊNCIA - MUNDO CRIATIVO BH*\n━━━━━━━━━━━━━━━━━━\n`;
+        carrinho.forEach((i, idx) => { sub += i.price; msg += `*${idx+1}. ${i.qty}x ${i.name}*\n${i.detalhes.map(d=>`   ▪ ${d}`).join('\n')}\n   💰 R$ ${i.price.toFixed(2).replace('.',',')}\n\n`; });
+        msg += `💵 *TOTAL PRODUTOS:* R$ ${sub.toFixed(2).replace('.',',')}`;
+        window.open(`https://wa.me/${configLoja.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function abrirCheckout() {
+        if (carrinho.length === 0) return;
+        fecharModal('cartModalBackdrop');
+        document.body.classList.add('checkout-ativo');
+        document.getElementById('checkoutPage').style.display = 'block';
+
+        if (usuarioLogado) {
+            document.getElementById('chkNome').value = usuarioLogado.nome || '';
+            document.getElementById('chkWhats').value = usuarioLogado.telefone || '';
+            document.getElementById('chkEmail').value = usuarioLogado.email || '';
+            document.getElementById('chkDoc').value = usuarioLogado.cpf_cnpj || '';
+            document.getElementById('chkCep').value = usuarioLogado.cep || '';
+            document.getElementById('chkRua').value = usuarioLogado.endereco || '';
+            document.getElementById('chkNumero').value = usuarioLogado.numero || '';
+            document.getElementById('chkBairro').value = usuarioLogado.bairro || '';
+            document.getElementById('chkCidade').value = usuarioLogado.cidade || 'Belo Horizonte - MG';
+        }
+
+        const pct = parseFloat(configLoja.desconto_pix_pct) || 0;
+        document.getElementById('chkPixTitulo').textContent = pct > 0 ? `PIX (${pct}% de Desconto)` : 'PIX';
+        document.getElementById('chkPixSub').textContent = configLoja.chave_pix ? 'QR Code na hora após confirmar' : 'Solicitar chave/QR Code ao atendente no WhatsApp';
+
+        atualizarResumoChk();
+    }
+
+    function fecharCheckout() { document.body.classList.remove('checkout-ativo'); document.getElementById('checkoutPage').style.display = 'none'; }
+
+    function selecionarEntregaChk(el, tipo) {
+        el.parentElement.querySelectorAll('.opcao-box').forEach(x => x.classList.remove('selecionado'));
+        el.classList.add('selecionado');
+        chkEntrega = tipo;
+        document.getElementById('chkBoxEndereco').style.display = tipo.includes('Entrega') ? 'block' : 'none';
+    }
+
+    function selecionarPgtoChk(el, tipo) {
+        el.parentElement.querySelectorAll('.opcao-box').forEach(x => x.classList.remove('selecionado'));
+        el.classList.add('selecionado');
+        chkPgto = tipo;
+        atualizarResumoChk();
+    }
+
+    function atualizarResumoChk() {
+        const sub = carrinho.reduce((s,i)=>s+i.price,0);
+        const prazo = carrinho.reduce((m,i)=>Math.max(m, i.prazoProducao||0),0);
+        const pct = (chkPgto === 'PIX') ? (parseFloat(configLoja.desconto_pix_pct)||0)/100 : 0;
+        const desc = Number((sub * pct).toFixed(2));
+        const tot = Number((sub - desc).toFixed(2));
+
+        document.getElementById('checkoutResumoProdutos').innerHTML = carrinho.map(i => `
+            <div style="padding:6px 0;border-bottom:1px solid var(--border-beige);display:flex;justify-content:space-between;gap:8px;">
+                <div><strong>${i.qty}x ${esc(i.name)}</strong><div style="font-size:11px;color:var(--text-muted);">${esc(i.detalhes.join(' · '))}</div></div>
+                <strong>R$ ${i.price.toFixed(2)}</strong>
+            </div>`).join('');
+        document.getElementById('chkSubtotal').textContent = 'R$ ' + sub.toFixed(2);
+        document.getElementById('chkDescPixRow').style.display = desc > 0 ? 'flex' : 'none';
+        document.getElementById('chkDescPixVal').textContent = '- R$ ' + desc.toFixed(2);
+        document.getElementById('chkPrazoVal').textContent = prazo > 0 ? `${prazo} dia(s) útil(eis)` : 'Imediato';
+        document.getElementById('chkTotal').textContent = 'R$ ' + tot.toFixed(2);
+    }
+
+    async function buscarCepChk(cep) {
+        try {
+            const d = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();
+            if (!d.erro) {
+                document.getElementById('chkRua').value = d.logradouro || '';
+                document.getElementById('chkBairro').value = d.bairro || '';
+                document.getElementById('chkCidade').value = `${d.localidade || ''} - ${d.uf || ''}`;
+            }
+        } catch(e){}
+    }
+
+    function gerarPixCopiaCola(chave, nome, cidade, valor, desc) {
+        function crc16(p){ let c=0xFFFF; for(let i=0;i<p.length;i++){ c^=p.charCodeAt(i)<<8; for(let j=0;j<8;j++){ c=(c&0x8000)?((c<<1)^0x1021):(c<<1); c&=0xFFFF; } } return c.toString(16).toUpperCase().padStart(4,'0'); }
+        function fmt(id,v){ const s=String(v); return id+String(s.length).padStart(2,'0')+s; }
+        const valF=(parseFloat(valor)||0).toFixed(2), descL=String(desc||'Pedido').replace(/[^a-zA-Z0-9]/g,'').substring(0,20);
+        let p='000201'+fmt('26','0014br.gov.bcb.pix'+fmt('01',chave))+'520400005303986'+fmt('54',valF)+'5802BR'+fmt('59',nome.substring(0,25))+fmt('60',cidade.substring(0,15))+fmt('62',fmt('05',descL))+'6304';
+        return p+crc16(p);
+    }
+
+    async function finalizarPedidoCheckout() {
+        const nome = document.getElementById('chkNome').value.trim();
+        const whats = document.getElementById('chkWhats').value.trim();
+        if (!nome || !whats) return mostrarToast('⚠️ Preencha seu Nome e WhatsApp!');
+
+        let endEntrega = 'Retirada na Loja (BH)';
+        if (chkEntrega.includes('Entrega')) {
+            const rua = document.getElementById('chkRua').value.trim();
+            const num = document.getElementById('chkNumero').value.trim();
+            const bai = document.getElementById('chkBairro').value.trim();
+            const cid = document.getElementById('chkCidade').value.trim();
+            const cep = document.getElementById('chkCep').value.trim();
+            if (!rua || !num || !bai) return mostrarToast('⚠️ Preencha Rua, Número e Bairro para entrega!');
+            endEntrega = `${rua}, ${num} - ${bai}, ${cid}${cep?' - CEP '+cep:''}`;
+        }
+
+        const sub = carrinho.reduce((s,i)=>s+i.price,0);
+        const prazo = carrinho.reduce((m,i)=>Math.max(m, i.prazoProducao||0),0);
+        const pct = (chkPgto === 'PIX') ? (parseFloat(configLoja.desconto_pix_pct)||0)/100 : 0;
+        const desc = Number((sub * pct).toFixed(2));
+        const tot = Number((sub - desc).toFixed(2));
+
+        const itensTexto = carrinho.map(i => `${i.qty}x ${i.name} [${i.detalhes.join('; ')}] (R$ ${i.price.toFixed(2)})`).join(' | ');
+        const obs = document.getElementById('chkObs').value.trim();
+
+        const btn = document.getElementById('btnConfirmarPedidoFinal');
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
+
+        try {
+            const { data: ped, error } = await supabaseClient.from('mc_pedidos').insert([{
+                cliente_id: usuarioLogado?.id || null,
+                cliente_nome: nome,
+                cliente_email: document.getElementById('chkEmail').value.trim(),
+                cliente_telefone: whats,
+                cliente_documento: document.getElementById('chkDoc').value.trim(),
+                itens_json: carrinho,
+                itens_texto: itensTexto,
+                subtotal: sub, desconto: desc, tipo_entrega: chkEntrega, total: tot,
+                prazo_producao: prazo, endereco_entrega: endEntrega,
+                pagamento: chkPgto, observacoes: obs, status: 'Pendente',
+                data_pedido: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+            }]).select().single();
+
+            if (error) throw error;
+
+            let copiaPix = '';
+            if (chkPgto === 'PIX' && configLoja.chave_pix && configLoja.chave_pix.trim()) {
+                copiaPix = gerarPixCopiaCola(configLoja.chave_pix.trim(), configLoja.titular_pix || 'Mundo Criativo BH', configLoja.cidade_pix || 'Belo Horizonte', tot, 'Pedido' + ped.id_pedido);
+                await supabaseClient.from('mc_pedidos').update({ pix_copia_cola: copiaPix }).eq('id_pedido', ped.id_pedido);
+                document.getElementById('confPixBox').style.display = 'block';
+                document.getElementById('confPixTotal').textContent = tot.toFixed(2).replace('.',',');
+                document.getElementById('confPixChave').textContent = configLoja.chave_pix;
+                document.getElementById('pixCopiaCola').textContent = copiaPix;
+                const qr = document.getElementById('pixQrCode'); qr.innerHTML = '';
+                new QRCode(qr, { text: copiaPix, width: 170, height: 170, colorDark: '#141414', colorLight: '#ffffff' });
+            } else {
+                document.getElementById('confPixBox').style.display = 'none';
+            }
+
+            ultimoPedidoGerado = { ...ped, carrinhoSnap: [...carrinho] };
+            carrinho = []; salvarCarrinho(); fecharCheckout();
+            document.getElementById('confNumPedido').textContent = '#' + ped.id_pedido;
+            abrirModal('confirmacaoBackdrop');
+        } catch (e) {
+            mostrarToast('❌ Erro ao registrar pedido: ' + e.message);
+        } finally {
+            btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle"></i> Confirmar Pedido';
+        }
+    }
+
+    function copiarPix() {
+        navigator.clipboard.writeText(document.getElementById('pixCopiaCola').textContent).then(() => mostrarToast('✅ Código PIX copiado!'));
+    }
+
+    function abrirPedidoConfirmadoWhatsApp() {
+        if (!ultimoPedidoGerado) return;
+        const p = ultimoPedidoGerado;
+        let msg = `🟠 *PEDIDO #${p.id_pedido} - MUNDO CRIATIVO BH*\n━━━━━━━━━━━━━━━━━━\n`;
+        msg += `👤 *Cliente:* ${p.cliente_nome}\n📱 *WhatsApp:* ${p.cliente_telefone}\n`;
+        msg += `🚚 *Entrega:* ${p.tipo_entrega}\n`;
+        if (p.tipo_entrega.includes('Entrega')) msg += `📍 *Endereço:* ${p.endereco_entrega}\n`;
+        msg += `💳 *Pagamento:* ${p.pagamento}\n━━━━━━━━━━━━━━━━━━\n`;
+        (p.carrinhoSnap || []).forEach((i, idx) => {
+            msg += `*${idx+1}. ${i.qty}x ${i.name}*\n${i.detalhes.map(d=>`   ▪ ${d}`).join('\n')}\n   💰 R$ ${i.price.toFixed(2).replace('.',',')}\n\n`;
+        });
+        msg += `💵 *TOTAL: R$ ${parseFloat(p.total).toFixed(2).replace('.',',')}*\n`;
+        if (p.observacoes) msg += `📝 *Obs:* ${p.observacoes}\n`;
+        msg += `\n_Estou enviando este resumo para confirmar o pedido e mandar os arquivos/artes!_`;
+        window.open(`https://wa.me/${configLoja.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    /* =========================================================================
+       5. CONTA DO CLIENTE (EXCLUSIVA EM mc_clientes)
+       ========================================================================= */
+    function verificarSessao() {
+        const s = localStorage.getItem('mc_bh_cliente');
+        if (s) { try { usuarioLogado = JSON.parse(s); } catch (e) {} }
+        atualizarContaUI();
+    }
+    function atualizarContaUI() {
+        const logado = !!usuarioLogado;
+        document.getElementById('ddLogin').style.display = logado ? 'none' : 'flex';
+        document.getElementById('ddDados').style.display = logado ? 'flex' : 'none';
+        document.getElementById('ddPedidos').style.display = logado ? 'flex' : 'none';
+        document.getElementById('ddSair').style.display = logado ? 'flex' : 'none';
+        const el = document.getElementById('clienteNomeHeader');
+        if (logado) { el.textContent = '👤 ' + usuarioLogado.nome.split(' ')[0]; el.classList.add('show'); }
+        else el.classList.remove('show');
+    }
+    function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+    function abrirLogin() { abrirModal('loginModalBackdrop'); switchLoginTab('login'); }
+    function switchLoginTab(t) {
+        document.querySelectorAll('.login-tab').forEach(x => x.classList.toggle('active', x.dataset.tab === t));
+        document.getElementById('panelLogin').classList.toggle('active', t === 'login');
+        document.getElementById('panelCadastro').classList.toggle('active', t === 'cadastro');
+    }
+
+    async function fazerLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const senha = document.getElementById('loginSenha').value;
+        const msg = document.getElementById('loginMsg');
+        const { data } = await supabaseClient.from('mc_clientes').select('*').eq('email', email).limit(1);
+        if (!data || !data[0] || String(data[0].senha) !== senha) { msg.className = 'login-message error'; msg.textContent = 'E-mail ou senha inválidos.'; return; }
+        usuarioLogado = data[0];
+        localStorage.setItem('mc_bh_cliente', JSON.stringify(usuarioLogado));
+        atualizarContaUI(); fecharModal('loginModalBackdrop'); mostrarToast(`✅ Bem-vindo, ${usuarioLogado.nome}!`);
+    }
+
+    async function buscarCepCad(cep) {
+        try { const d = await (await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json(); if(!d.erro){ document.getElementById('cadEnd').value=d.logradouro||''; document.getElementById('cadBairro').value=d.bairro||''; document.getElementById('cadCid').value=d.localidade||''; document.getElementById('cadUf').value=d.uf||''; } } catch(e){}
+    }
+
+    async function fazerCadastro() {
+        const payload = {
+            nome: document.getElementById('cadNome').value.trim(),
+            telefone: document.getElementById('cadTel').value.trim(),
+            cpf_cnpj: document.getElementById('cadDoc').value.trim(),
+            email: document.getElementById('cadEmail').value.trim(),
+            senha: document.getElementById('cadSenha').value,
+            cep: document.getElementById('cadCep').value.trim(),
+            numero: document.getElementById('cadNum').value.trim(),
+            endereco: document.getElementById('cadEnd').value.trim(),
+            bairro: document.getElementById('cadBairro').value.trim(),
+            cidade: document.getElementById('cadCid').value.trim(),
+            estado: document.getElementById('cadUf').value.trim().toUpperCase()
+        };
+        const msg = document.getElementById('cadMsg');
+        if (!payload.nome || !payload.telefone || !payload.email || payload.senha.length < 6) {
+            msg.className = 'login-message error'; msg.textContent = 'Preencha Nome, WhatsApp, E-mail e Senha (mín. 6 dígitos).'; return;
+        }
+        const { data, error } = await supabaseClient.from('mc_clientes').insert([payload]).select().single();
+        if (error) { msg.className = 'login-message error'; msg.textContent = error.message; return; }
+        usuarioLogado = data;
+        localStorage.setItem('mc_bh_cliente', JSON.stringify(usuarioLogado));
+        atualizarContaUI(); fecharModal('loginModalBackdrop'); mostrarToast('✅ Conta criada!');
+    }
+
+    function sairConta() { localStorage.removeItem('mc_bh_cliente'); usuarioLogado = null; atualizarContaUI(); mostrarToast('Você saiu da conta.'); }
+
+    function abrirDadosPessoais() {
+        if (!usuarioLogado) return abrirLogin();
+        document.getElementById('dpNome').value = usuarioLogado.nome || '';
+        document.getElementById('dpTel').value = usuarioLogado.telefone || '';
+        document.getElementById('dpCep').value = usuarioLogado.cep || '';
+        document.getElementById('dpEnd').value = usuarioLogado.endereco || '';
+        document.getElementById('dpNum').value = usuarioLogado.numero || '';
+        document.getElementById('dpBairro').value = usuarioLogado.bairro || '';
+        document.getElementById('dpCid').value = usuarioLogado.cidade || '';
+        abrirModal('dadosPessoaisBackdrop');
+    }
+    async function salvarDadosPessoais() {
+        const up = {
+            nome: document.getElementById('dpNome').value.trim(),
+            telefone: document.getElementById('dpTel').value.trim(),
+            cep: document.getElementById('dpCep').value.trim(),
+            endereco: document.getElementById('dpEnd').value.trim(),
+            numero: document.getElementById('dpNum').value.trim(),
+            bairro: document.getElementById('dpBairro').value.trim(),
+            cidade: document.getElementById('dpCid').value.trim()
+        };
+        await supabaseClient.from('mc_clientes').update(up).eq('id', usuarioLogado.id);
+        Object.assign(usuarioLogado, up);
+        localStorage.setItem('mc_bh_cliente', JSON.stringify(usuarioLogado));
+        atualizarContaUI(); fecharModal('dadosPessoaisBackdrop'); mostrarToast('✅ Dados atualizados!');
+    }
+
+    async function abrirMeusPedidos() {
+        if (!usuarioLogado) return abrirLogin();
+        abrirModal('meusPedidosBackdrop');
+        const box = document.getElementById('meusPedidosLista');
+        box.innerHTML = 'Carregando...';
+        const { data } = await supabaseClient.from('mc_pedidos').select('*').eq('cliente_email', usuarioLogado.email).order('id_pedido', { ascending: false });
+        box.innerHTML = (data || []).map(p => `
+            <div style="background:#fff;border:1px solid var(--border-beige);border-radius:10px;padding:12px;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;">
+                    <strong>Pedido #${p.id_pedido}</strong>
+                    <span style="font-weight:700;color:var(--pumpkin-dark);">${esc(p.status)}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin:4px 0;">${esc(p.data_pedido)} · ${esc(p.pagamento)} · R$ ${parseFloat(p.total||0).toFixed(2)}</div>
+                <div style="font-size:12px;">${esc(p.itens_texto)}</div>
+            </div>`).join('') || '<p>Nenhum pedido encontrado.</p>';
+    }
+
+    function abrirWhatsAppDireto() { window.open(`https://wa.me/${configLoja.whatsapp}?text=${encodeURIComponent('Olá Mundo Criativo BH! Gostaria de atendimento.')}`, '_blank'); }
+    function toggleBuscaMobile() { const b = document.getElementById('mobileSearchBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; }
+    function abrirModal(id) { document.getElementById(id).classList.add('open'); }
+    function fecharModal(id) { document.getElementById(id).classList.remove('open'); }
+    function fecharSeClicarFora(e, id) { if (e.target.id === id) fecharModal(id); }
+    function mostrarToast(m) { const t = document.getElementById('toastMsg'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._tm); window._tm = setTimeout(() => t.style.display = 'none', 3200); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        verificarSessao();
+        atualizarBadges();
+        carregarLoja();
+    });
+    </script>
+</body>
+</html>
