@@ -620,8 +620,8 @@
     /* =========================================================================
        1. CONFIGURAÇÃO DO SEU SUPABASE (MUNDO CRIATIVO BH)
        ========================================================================= */
-    const SUPA_URL = localStorage.getItem('mc_loja_supa_url') || 'COLE_AQUI_URL_DO_SEU_SUPABASE';
-    const SUPA_KEY = localStorage.getItem('mc_loja_supa_key') || 'COLE_AQUI_ANON_KEY_DO_SEU_SUPABASE';
+    const SUPA_URL = localStorage.getItem('mc_loja_supa_url') || 'https://yhxlwtriobavncnrymqi.supabase.co';
+    const SUPA_KEY = localStorage.getItem('mc_loja_supa_key') || 'sb_publishable__Yf3O1W735-Il6YnVye19g_XjAqM4Zp';
     const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
     let configLoja = { whatsapp: '5531999999999', nome_loja: 'Mundo Criativo BH', chave_pix: '', titular_pix: 'Mundo Criativo BH', cidade_pix: 'Belo Horizonte', desconto_pix_pct: 3 };
