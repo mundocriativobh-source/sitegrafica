@@ -86,10 +86,12 @@
             justify-content: space-between;
             gap: 14px;
         }
-        .logo-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+        .logo-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; min-width: 0; }
+        .logo-badge { flex-shrink: 0; }
         .logo-badge img { height: 40px; width: auto; object-fit: contain; display: block; }
-        .logo-text strong { color: var(--black); font-size: 16px; font-weight: 800; display: block; line-height: 1.1; }
-        .logo-text span { color: var(--pumpkin); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .logo-text { min-width: 0; }
+        .logo-text strong { color: var(--black); font-size: 16px; font-weight: 800; display: block; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .logo-text span { color: var(--pumpkin); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
 
         .header-search { flex: 1; max-width: 430px; position: relative; }
         .header-search input {
@@ -118,21 +120,21 @@
         .btn-icon-header {
             background: #fff; border: 1px solid var(--border); color: var(--black);
             width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; font-size: 15px; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; font-size: 15px; transition: var(--transition); flex-shrink: 0;
         }
         .btn-icon-header:hover { border-color: var(--black); background: var(--bg-subtle); }
 
         .btn-cart-header {
-            background: var(--black); color: #fff; border: none; padding: 9px 16px;
+            background: var(--black); color: #fff; border: none; padding: 9px 15px;
             border-radius: 50px; font-weight: 600; font-size: 13.5px; cursor: pointer;
-            display: flex; align-items: center; gap: 8px; transition: var(--transition);
+            display: flex; align-items: center; gap: 7px; transition: var(--transition); flex-shrink: 0;
         }
         .btn-cart-header:hover { background: var(--black-soft); }
         .cart-count-pill { background: var(--pumpkin-bright); color: #fff; border-radius: 50px; padding: 1px 7px; font-size: 11px; font-weight: 700; }
-        .cliente-nome-pill { color: var(--text-muted); font-size: 12.5px; font-weight: 600; display: none; }
+        .cliente-nome-pill { color: var(--text-muted); font-size: 12.5px; font-weight: 600; display: none; white-space: nowrap; }
         .cliente-nome-pill.show { display: inline-block; }
 
-        .user-dropdown { position: relative; }
+        .user-dropdown { position: relative; flex-shrink: 0; }
         .user-dropdown-menu {
             display: none; position: absolute; right: 0; top: 46px; background: #fff; min-width: 210px;
             border-radius: 12px; box-shadow: var(--shadow-hover); border: 1px solid var(--border); overflow: hidden; z-index: 1100;
@@ -164,12 +166,12 @@
         .hero-card {
             background: linear-gradient(135deg, #141414 0%, #24201B 100%);
             border-radius: 20px;
-            padding: 36px 40px;
+            padding: 34px 38px;
             color: #fff;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
             display: grid;
             grid-template-columns: 1.35fr 0.65fr;
-            gap: 30px;
+            gap: 28px;
             align-items: center;
             position: relative;
             overflow: hidden;
@@ -192,9 +194,8 @@
             padding: 4px 12px; border-radius: 50px;
             font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 12px;
         }
-        .hero-card h1 { font-size: 32px; line-height: 1.18; color: #FFFFFF; font-weight: 800; margin-bottom: 12px; }
+        .hero-card h1 { font-size: 31px; line-height: 1.18; color: #FFFFFF; font-weight: 800; margin-bottom: 20px; }
         .hero-card h1 span { color: var(--pumpkin-bright); }
-        .hero-card p { color: #CEC6BA; font-size: 14.5px; max-width: 540px; margin-bottom: 22px; }
 
         .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-hero-primary {
@@ -204,16 +205,8 @@
         }
         .btn-hero-primary:hover { background: var(--pumpkin); transform: translateY(-1px); }
 
-        .btn-hero-secondary {
-            background: var(--bg-beige); color: var(--black); border: none; padding: 12px 20px;
-            border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
-        }
-        .btn-hero-secondary i { color: var(--pumpkin); }
-        .btn-hero-secondary:hover { background: #fff; }
-
         .btn-hero-ghost {
-            background: transparent; color: #F5F0E8; border: 1px solid rgba(255,255,255,0.22); padding: 12px 18px;
+            background: transparent; color: #F5F0E8; border: 1px solid rgba(255,255,255,0.24); padding: 12px 20px;
             border-radius: 10px; font-weight: 600; font-size: 13.5px; cursor: pointer;
             display: inline-flex; align-items: center; gap: 8px; transition: var(--transition);
         }
@@ -223,10 +216,10 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
-            padding: 20px;
+            padding: 18px 20px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 13px;
             position: relative;
             z-index: 2;
         }
@@ -246,7 +239,7 @@
         .cat-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-left: 3.5px solid var(--pumpkin-bright); /* Detalhe laranja discreto em cada setor */
+            border-left: 3.5px solid var(--pumpkin-bright);
             border-radius: 12px;
             padding: 13px 15px;
             display: flex;
@@ -283,7 +276,7 @@
         .pill-btn:hover { border-color: var(--black); }
         .pill-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
 
-        /* PRODUTOS */
+        /* PRODUTOS - SEM SOBREPOSIÇÃO */
         .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
         .product-card {
             background: var(--bg-card);
@@ -295,6 +288,7 @@
             cursor: pointer;
             transition: var(--transition);
             box-shadow: var(--shadow);
+            min-width: 0;
         }
         .product-card:hover { transform: translateY(-3px); border-color: #C4B9A7; box-shadow: var(--shadow-hover); }
 
@@ -312,19 +306,26 @@
         .product-card:hover .product-thumb img { transform: scale(1.03); }
         .product-thumb i.fallback { font-size: 46px; color: #9E9589; }
 
-        .badge-cat {
-            position: absolute; top: 9px; left: 9px;
-            background: rgba(255,255,255,0.94); color: var(--text-dark);
-            border: 1px solid var(--border); font-size: 10px; font-weight: 600;
-            padding: 3px 8px; border-radius: 50px; max-width: 65%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
         .badge-dest {
-            position: absolute; top: 9px; right: 9px;
+            position: absolute; top: 8px; right: 8px;
+            max-width: calc(100% - 16px);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             background: var(--pumpkin-bright); color: #fff;
-            font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 50px;
+            font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 50px;
         }
 
-        .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+        .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .product-cat-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--pumpkin);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         .product-body h3 { font-size: 14.5px; font-weight: 700; color: var(--black); margin-bottom: 4px; line-height: 1.3; }
         .product-body p {
             font-size: 12px; color: var(--text-muted); margin-bottom: 12px; flex: 1;
@@ -345,7 +346,7 @@
         }
         .product-card:hover .btn-card { background: var(--pumpkin-bright); }
 
-        /* MODAIS CLEAN */
+        /* MODAIS */
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 20, 20, 0.72); backdrop-filter: blur(4px); z-index: 2000; overflow-y: auto; padding: 18px 12px; }
         .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
         .modal-dialog { background: var(--bg-surface); width: 100%; max-width: 900px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); margin: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.3); }
@@ -479,33 +480,56 @@
         }
         @media (max-width: 768px) {
             .main-container { padding: 0 12px; margin: 14px auto; }
-            .header-container { flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
-            .logo-badge img { height: 34px; }
-            .logo-text strong { font-size: 14.5px; }
-            .btn-insumos-header { display: none; }
-            .header-search { order: 3; flex: 1 1 100%; max-width: 100%; }
-            .header-search input { padding: 9px 38px 9px 14px; font-size: 13px; }
-            .btn-cart-header { padding: 8px 12px; font-size: 12.5px; }
-            .btn-icon-header { width: 34px; height: 34px; font-size: 14px; }
 
-            .hero-card { padding: 22px 18px; border-radius: 16px; margin-bottom: 22px; }
-            .hero-card h1 { font-size: 22px; }
-            .hero-card p { font-size: 13.5px; margin-bottom: 16px; }
+            /* Linha 1 do Header: Logo + Botões SEMPRE NA MESMA LINHA */
+            .header-container {
+                flex-wrap: wrap;
+                padding: 9px 12px;
+                gap: 8px;
+            }
+            .logo-wrap {
+                order: 1;
+                flex: 1 1 0;
+                min-width: 0;
+                gap: 8px;
+            }
+            .logo-badge img { height: 30px; max-width: 90px; }
+            .logo-text strong { font-size: 13px; }
+            .logo-text span { font-size: 9px; letter-spacing: 0.5px; }
+
+            .header-actions {
+                order: 2;
+                flex-shrink: 0;
+                gap: 5px;
+            }
+            .btn-insumos-header, .cliente-nome-pill { display: none !important; }
+            .btn-icon-header { width: 34px; height: 34px; font-size: 14px; }
+            .btn-cart-header { padding: 7px 10px; font-size: 13px; gap: 5px; height: 34px; }
+            .btn-cart-header span.label-txt { display: none; }
+
+            /* Linha 2 do Header: Busca */
+            .header-search { order: 3; flex: 1 1 100%; max-width: 100%; }
+            .header-search input { padding: 8px 36px 8px 14px; font-size: 13px; }
+
+            .hero-card { padding: 20px 16px; border-radius: 16px; margin-bottom: 20px; }
+            .hero-card h1 { font-size: 21px; margin-bottom: 14px; }
             .hero-actions { gap: 8px; }
-            .btn-hero-primary, .btn-hero-secondary, .btn-hero-ghost { padding: 10px 14px; font-size: 13px; flex: 1; justify-content: center; min-width: 130px; }
+            .btn-hero-primary, .btn-hero-ghost { padding: 10px 14px; font-size: 12.5px; flex: 1; justify-content: center; min-width: 125px; }
             .hero-steps { padding: 14px; gap: 10px; }
             .hero-step { font-size: 12px; }
 
-            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 20px; }
-            .cat-card { padding: 10px; gap: 9px; border-radius: 10px; }
-            .cat-icon { width: 36px; height: 36px; font-size: 14px; border-radius: 8px; }
-            .cat-card h4 { font-size: 12.5px; }
-            .cat-card span { font-size: 10.5px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+            .cat-card { padding: 10px; gap: 8px; border-radius: 10px; }
+            .cat-icon { width: 34px; height: 34px; font-size: 13px; border-radius: 8px; }
+            .cat-card h4 { font-size: 12px; }
+            .cat-card span { font-size: 10.5px; }
             .cat-card .cat-arrow { display: none; }
 
             .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .product-thumb { height: 140px; }
+            .product-thumb { height: 135px; }
+            .badge-dest { font-size: 9px; padding: 2px 7px; top: 6px; right: 6px; max-width: calc(100% - 12px); }
             .product-body { padding: 10px; }
+            .product-cat-label { font-size: 9.5px; }
             .product-body h3 { font-size: 13px; }
             .product-body p { font-size: 11px; margin-bottom: 8px; }
             .price-row strong { font-size: 14.5px; }
@@ -520,9 +544,8 @@
             .checkout-grid { padding: 12px; gap: 12px; }
             .checkout-card { padding: 14px; }
         }
-        @media (max-width: 420px) {
-            .btn-cart-header span.label-txt { display: none; }
-            .categories-grid { grid-template-columns: 1fr; }
+        @media (max-width: 390px) {
+            .logo-text { display: none; }
             .insumos-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 340px) {
@@ -585,18 +608,14 @@
     <main class="main-container">
         <div id="bannerCarousel" class="banner-carousel"></div>
 
-        <!-- HERO PRINCIPAL COM FUNDO PRETO DE DESTAQUE -->
+        <!-- HERO PRINCIPAL LIMPO COM FUNDO PRETO DE DESTAQUE -->
         <section class="hero-card">
             <div>
                 <div class="hero-tag"><i class="fas fa-bolt"></i> Mundo Criativo BH • Gráfica Rápida</div>
                 <h1>Impressão de alta precisão, <span>agilidade</span> e acabamento profissional.</h1>
-                <p>Configure cada produto sob medida — escolha tabelas de medidas, acabamentos, variações e adicionais — e finalize pelo site ou diretamente com nosso atendente no WhatsApp.</p>
                 <div class="hero-actions">
                     <button class="btn-hero-primary" onclick="document.getElementById('secaoCatalogo').scrollIntoView({behavior:'smooth'})">
                         <i class="fas fa-th-large"></i> Ver Catálogo
-                    </button>
-                    <button class="btn-hero-secondary" onclick="abrirInsumos()">
-                        <i class="fas fa-puzzle-piece"></i> Insumos
                     </button>
                     <button class="btn-hero-ghost" onclick="abrirWhatsAppDireto()">
                         <i class="fab fa-whatsapp"></i> Chamar Atendente
@@ -606,7 +625,7 @@
             <div class="hero-steps">
                 <div class="hero-step"><b>1</b><span>Escolha o produto ou serviço gráfico</span></div>
                 <div class="hero-step"><b>2</b><span>Configure medidas, variações e acabamento</span></div>
-                <div class="hero-step"><b>3</b><span>Finalize o pedido e envie os detalhes ao atendente</span></div>
+                <div class="hero-step"><b>3</b><span>Finalize pelo site ou via WhatsApp</span></div>
             </div>
         </section>
 
@@ -1067,11 +1086,11 @@
             const precoLabel = (p.modo_venda === 'atendente' && menorPreco === 0) ? 'Sob Orçamento' : `R$ ${menorPreco.toFixed(2).replace('.', ',')}`;
             return `<div class="product-card" onclick="abrirProdutoModal(${p.id})">
                 <div class="product-thumb">
-                    <span class="badge-cat">${esc(catNome)}</span>
                     ${p.destaque_badge ? `<span class="badge-dest">${esc(p.destaque_badge)}</span>` : ''}
                     ${img ? `<img src="${esc(img)}" alt="${esc(p.nome)}">` : `<i class="fas fa-print fallback"></i>`}
                 </div>
                 <div class="product-body">
+                    <div class="product-cat-label">${esc(catNome)}</div>
                     <h3>${esc(p.nome)}</h3>
                     <p>${esc(p.descricao_curta)}</p>
                     <div class="price-row">
